@@ -419,7 +419,7 @@ async function loadAdminUserVipTable() {
                 ${actionBtn(u.email, 'monthly', '+1 tháng', 'bg-stone-100 hover:bg-amber-200 dark:bg-stone-800 text-stone-700 dark:text-stone-200', 'Kích hoạt 30 ngày VIP')}
                 ${actionBtn(u.email, 'yearly', '+1 năm', 'bg-amber-500 hover:bg-amber-600 text-white', 'Kích hoạt 365 ngày VIP')}
                 ${actionBtn(u.email, 'lifetime', 'Trọn đời', 'bg-[#8B1E1E] hover:bg-red-800 text-white', 'Kích hoạt VIP trọn đời')}
-                ${actionBtn(u.email, 'trial', 'Dùng thử lại', 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800', 'Cấp lại 7 ngày dùng thử')}
+                ${actionBtn(u.email, 'trial', 'Dùng thử lại', 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800', 'Cấp lại 30 ngày dùng thử')}
                 ${actionBtn(u.email, 'expire', 'Khóa', 'bg-rose-100 hover:bg-rose-200 text-rose-800', 'Kết thúc VIP / dùng thử')}
               </div>`}
             </td>
@@ -506,7 +506,7 @@ window.triggerManualCloudSync = triggerManualCloudSync;
 // "#/<tab>?oauth=<result>" with the session cookie already set.
 const OAUTH_RESULTS = {
   success: ['Đăng nhập bằng Google thành công!', 'success'],
-  welcome: ['Chào mừng bạn! Tài khoản đã được tạo bằng Google, kèm 7 ngày dùng thử VIP.', 'success'],
+  welcome: ['Chào mừng bạn! Tài khoản đã được tạo bằng Google, kèm 30 ngày (1 tháng) dùng thử VIP trọn vẹn.', 'success'],
   linked: ['Đã liên kết Google với tài khoản sẵn có. Từ nay bạn đăng nhập bằng nút Google.', 'success'],
   cancelled: ['Bạn đã hủy đăng nhập Google.', 'info'],
   expired: ['Phiên đăng nhập Google đã hết hạn, vui lòng thử lại.', 'warning'],

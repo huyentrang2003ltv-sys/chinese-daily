@@ -1416,7 +1416,7 @@ async function loadAdminUserVipTable() {
                 ${actionBtn(u.email, 'monthly', '+1 tháng', 'bg-stone-100 hover:bg-amber-200 dark:bg-stone-800 text-stone-700 dark:text-stone-200', 'Kích hoạt 30 ngày VIP')}
                 ${actionBtn(u.email, 'yearly', '+1 năm', 'bg-amber-500 hover:bg-amber-600 text-white', 'Kích hoạt 365 ngày VIP')}
                 ${actionBtn(u.email, 'lifetime', 'Trọn đời', 'bg-[#8B1E1E] hover:bg-red-800 text-white', 'Kích hoạt VIP trọn đời')}
-                ${actionBtn(u.email, 'trial', 'Dùng thử lại', 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800', 'Cấp lại 7 ngày dùng thử')}
+                ${actionBtn(u.email, 'trial', 'Dùng thử lại', 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800', 'Cấp lại 30 ngày dùng thử')}
                 ${actionBtn(u.email, 'expire', 'Khóa', 'bg-rose-100 hover:bg-rose-200 text-rose-800', 'Kết thúc VIP / dùng thử')}
               </div>`}
             </td>
@@ -1503,7 +1503,7 @@ window.triggerManualCloudSync = triggerManualCloudSync;
 // "#/<tab>?oauth=<result>" with the session cookie already set.
 const OAUTH_RESULTS = {
   success: ['Đăng nhập bằng Google thành công!', 'success'],
-  welcome: ['Chào mừng bạn! Tài khoản đã được tạo bằng Google, kèm 7 ngày dùng thử VIP.', 'success'],
+  welcome: ['Chào mừng bạn! Tài khoản đã được tạo bằng Google, kèm 30 ngày (1 tháng) dùng thử VIP trọn vẹn.', 'success'],
   linked: ['Đã liên kết Google với tài khoản sẵn có. Từ nay bạn đăng nhập bằng nút Google.', 'success'],
   cancelled: ['Bạn đã hủy đăng nhập Google.', 'info'],
   expired: ['Phiên đăng nhập Google đã hết hạn, vui lòng thử lại.', 'warning'],
@@ -1569,7 +1569,7 @@ function ensureVipAccess(featureName = 'tính năng này') {
   const vip = checkCurrentUserVip();
   if (vip.isVip && !vip.isExpired) return true;
   if (!currentUser) {
-    showToast(`Đăng ký miễn phí để dùng thử ${featureName} trong 7 ngày.`, 'info');
+    showToast(`Đăng ký miễn phí nhận ngay 30 ngày VIP (1 tháng) mở khóa ${featureName}.`, 'info');
     openAuthModal('register');
   } else {
     showToast(`Thời gian dùng thử đã hết. Nâng cấp VIP để mở ${featureName}.`, 'warning');
@@ -1583,7 +1583,7 @@ const VIP_BADGE_STYLES = {
   trial: ['🎁', null, 'NÂNG CẤP', 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-300 border-emerald-400/80'],
   active: ['💎', null, 'GIA HẠN', 'bg-amber-500/10 text-[#8B1E1E] dark:text-amber-300 border-amber-300/80'],
   expired: ['🔒', 'Hết hạn', 'MỞ KHÓA', 'bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/70'],
-  guest: ['🎁', 'Dùng thử 7 ngày', 'MIỄN PHÍ', 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-300 border-emerald-400/80']
+  guest: ['🎁', 'Dùng thử 30 ngày', 'MIỄN PHÍ', 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-300 border-emerald-400/80']
 };
 
 function renderVipBadge() {
@@ -15766,7 +15766,7 @@ const PLATFORM_POLICIES = {
     badge: "BẢNG GIÁ MINH BẠCH",
     content: `
       <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 mb-2">Minh bạch Giá & Ưu đãi</h4>
-      <p class="mb-2 leading-relaxed">• Mọi học viên mới đăng ký đều được hưởng <strong>7 ngày dùng thử miễn phí không giới hạn</strong> tính năng.<br>• Bảng giá các gói VIP (1 Tháng, 1 Năm, Trọn Đời) được niêm yết công khai tại mục Nâng Cấp VIP, cam kết không phát sinh bất kỳ phụ phí ẩn nào.<br>• Giá gói trọn đời được bảo lưu quyền lợi vĩnh viễn bao gồm toàn bộ cập nhật học liệu tương lai.</p>
+      <p class="mb-2 leading-relaxed">• Mọi học viên mới đăng ký đều được hưởng <strong>30 ngày (1 tháng) dùng thử VIP miễn phí không giới hạn</strong> tính năng.<br>• Bảng giá các gói VIP (1 Tháng, 1 Năm, Trọn Đời) được niêm yết công khai tại mục Nâng Cấp VIP, cam kết không phát sinh bất kỳ phụ phí ẩn nào.<br>• Giá gói trọn đời được bảo lưu quyền lợi vĩnh viễn bao gồm toàn bộ cập nhật học liệu tương lai.</p>
     `
   },
   payment: {
@@ -21912,9 +21912,9 @@ function renderHomeVipBanner() {
     cfg = {
       cls: 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border-emerald-400/70 text-emerald-950 dark:text-emerald-200',
       icon: '🎁', iconClass: 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white',
-      title: 'Đăng ký miễn phí để dùng thử 7 ngày', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
+      title: 'Đăng ký miễn phí nhận ngay 30 ngày VIP (1 Tháng)', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
       tag: 'Miễn phí', tagClass: 'bg-emerald-500 text-white',
-      text: 'Tạo tài khoản để lưu tiến độ, lên bảng xếp hạng và mở khóa toàn bộ tính năng trong 7 ngày.',
+      text: 'Tạo tài khoản nhận ngay 30 ngày VIP mở khóa toàn bộ 68 bài học, trợ lý AI và đề thi thử HSK.',
       action: "openAuthModal('register')", btn: 'Đăng Ký Ngay', btnIcon: 'arrow-right',
       btnClass: 'px-4 py-2 rounded-xl bg-gradient-to-r from-[#8B1E1E] to-[#A52A2A] hover:opacity-95 text-white shadow-md'
     };
@@ -21932,7 +21932,7 @@ function renderHomeVipBanner() {
     cfg = {
       cls: 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border-emerald-400/70 text-emerald-950 dark:text-emerald-200',
       icon: '🎁', iconClass: 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white',
-      title: 'Thời Gian Dùng Thử 7 Ngày Miễn Phí', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
+      title: 'Thời Gian Trải Nghiệm 30 Ngày VIP Miễn Phí', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
       tag: `Còn ${vip.daysRemaining} ngày`, tagClass: 'bg-emerald-500 text-white',
       text: 'Bạn đang được trải nghiệm toàn bộ tính năng. Nâng cấp VIP sớm để nhận ưu đãi.',
       action: "openVipModal('yearly')", btn: 'Nâng Cấp VIP', btnIcon: 'arrow-right',
@@ -29114,7 +29114,7 @@ if (typeof module !== 'undefined' && module.exports) {
                 <button 
                   onclick="window.adminSetUserVip(${safeArg(u.email)}, 'trial')" 
                   class="p-1 rounded-md text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950 transition-colors cursor-pointer" 
-                  title="Cấp lại 7 ngày dùng thử"
+                  title="Cấp lại 30 ngày dùng thử"
                 >
                   <i data-lucide="gift" class="w-3.5 h-3.5"></i>
                 </button>

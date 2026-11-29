@@ -22,7 +22,7 @@ function ensureVipAccess(featureName = 'tính năng này') {
   const vip = checkCurrentUserVip();
   if (vip.isVip && !vip.isExpired) return true;
   if (!currentUser) {
-    showToast(`Đăng ký miễn phí để dùng thử ${featureName} trong 7 ngày.`, 'info');
+    showToast(`Đăng ký miễn phí nhận ngay 30 ngày VIP (1 tháng) mở khóa ${featureName}.`, 'info');
     openAuthModal('register');
   } else {
     showToast(`Thời gian dùng thử đã hết. Nâng cấp VIP để mở ${featureName}.`, 'warning');
@@ -36,7 +36,7 @@ const VIP_BADGE_STYLES = {
   trial: ['🎁', null, 'NÂNG CẤP', 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-300 border-emerald-400/80'],
   active: ['💎', null, 'GIA HẠN', 'bg-amber-500/10 text-[#8B1E1E] dark:text-amber-300 border-amber-300/80'],
   expired: ['🔒', 'Hết hạn', 'MỞ KHÓA', 'bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/70'],
-  guest: ['🎁', 'Dùng thử 7 ngày', 'MIỄN PHÍ', 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-300 border-emerald-400/80']
+  guest: ['🎁', 'Dùng thử 30 ngày', 'MIỄN PHÍ', 'bg-emerald-500/10 text-emerald-950 dark:text-emerald-300 border-emerald-400/80']
 };
 
 function renderVipBadge() {

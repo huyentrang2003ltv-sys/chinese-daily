@@ -668,7 +668,7 @@
                 <button 
                   onclick="window.adminSetUserVip(${safeArg(u.email)}, 'trial')" 
                   class="p-1 rounded-md text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950 transition-colors cursor-pointer" 
-                  title="Cấp lại 7 ngày dùng thử"
+                  title="Cấp lại 30 ngày dùng thử"
                 >
                   <i data-lucide="gift" class="w-3.5 h-3.5"></i>
                 </button>

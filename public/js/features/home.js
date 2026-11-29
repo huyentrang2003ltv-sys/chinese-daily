@@ -688,9 +688,9 @@ function renderHomeVipBanner() {
     cfg = {
       cls: 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border-emerald-400/70 text-emerald-950 dark:text-emerald-200',
       icon: '🎁', iconClass: 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white',
-      title: 'Đăng ký miễn phí để dùng thử 7 ngày', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
+      title: 'Đăng ký miễn phí nhận ngay 30 ngày VIP (1 Tháng)', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
       tag: 'Miễn phí', tagClass: 'bg-emerald-500 text-white',
-      text: 'Tạo tài khoản để lưu tiến độ, lên bảng xếp hạng và mở khóa toàn bộ tính năng trong 7 ngày.',
+      text: 'Tạo tài khoản nhận ngay 30 ngày VIP mở khóa toàn bộ 68 bài học, trợ lý AI và đề thi thử HSK.',
       action: "openAuthModal('register')", btn: 'Đăng Ký Ngay', btnIcon: 'arrow-right',
       btnClass: 'px-4 py-2 rounded-xl bg-gradient-to-r from-[#8B1E1E] to-[#A52A2A] hover:opacity-95 text-white shadow-md'
     };
@@ -708,7 +708,7 @@ function renderHomeVipBanner() {
     cfg = {
       cls: 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border-emerald-400/70 text-emerald-950 dark:text-emerald-200',
       icon: '🎁', iconClass: 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white',
-      title: 'Thời Gian Dùng Thử 7 Ngày Miễn Phí', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
+      title: 'Thời Gian Trải Nghiệm 30 Ngày VIP Miễn Phí', titleClass: 'font-serif-luxury text-emerald-950 dark:text-emerald-300',
       tag: `Còn ${vip.daysRemaining} ngày`, tagClass: 'bg-emerald-500 text-white',
       text: 'Bạn đang được trải nghiệm toàn bộ tính năng. Nâng cấp VIP sớm để nhận ưu đãi.',
       action: "openVipModal('yearly')", btn: 'Nâng Cấp VIP', btnIcon: 'arrow-right',

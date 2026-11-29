@@ -9,7 +9,7 @@ const { createJsonStore, readJsonFile, storagePath } = require('./store');
 const { syncUser } = require('./db');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const TRIAL_DAYS = 7;
+const TRIAL_DAYS = 30; // Chiến dịch PR kích cầu: Miễn phí dùng thử 30 ngày (1 tháng) cho tất cả tài khoản
 const SESSION_DAYS = 30;
 const SESSION_COOKIE = 'yh_session';
 const VIP_TIERS = { monthly: 30, yearly: 365, lifetime: null };
@@ -127,6 +127,29 @@ function importLegacyUsers() {
   return users;
 }
 
+function grantPromotionalThirtyDaysTrial() {
+  const all = store.get();
+  if (!Array.isArray(all)) return;
+  const now = new Date().toISOString();
+  let modified = false;
+  all.forEach(u => {
+    if (!u || u.role === 'admin' || u.vipTier === 'lifetime') return;
+    const trialEnd = new Date(u.trialStartedAt || u.createdAt || 0).getTime() + TRIAL_DAYS * DAY_MS;
+    if (trialEnd - Date.now() < 28 * DAY_MS) {
+      u.trialStartedAt = now;
+      if (u.vipTier === 'expired') u.vipTier = null;
+      if (u.isLocked) {
+        u.isLocked = false;
+        u.lockReason = null;
+        u.lockedAt = null;
+      }
+      modified = true;
+      syncUser(u);
+    }
+  });
+  if (modified) store.save();
+}
+
 if (!Array.isArray(store.get())) {
   store.set(importLegacyUsers());
   store.flush();
@@ -134,6 +157,7 @@ if (!Array.isArray(store.get())) {
 if (Array.isArray(store.get())) {
   store.get().forEach(u => syncUser(u));
   ensureAdminAccounts();
+  grantPromotionalThirtyDaysTrial();
 }
 
 const users = () => store.get();

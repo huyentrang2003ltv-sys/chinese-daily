@@ -171,7 +171,7 @@ const PLATFORM_POLICIES = {
     badge: "BẢNG GIÁ MINH BẠCH",
     content: `
       <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 mb-2">Minh bạch Giá & Ưu đãi</h4>
-      <p class="mb-2 leading-relaxed">• Mọi học viên mới đăng ký đều được hưởng <strong>7 ngày dùng thử miễn phí không giới hạn</strong> tính năng.<br>• Bảng giá các gói VIP (1 Tháng, 1 Năm, Trọn Đời) được niêm yết công khai tại mục Nâng Cấp VIP, cam kết không phát sinh bất kỳ phụ phí ẩn nào.<br>• Giá gói trọn đời được bảo lưu quyền lợi vĩnh viễn bao gồm toàn bộ cập nhật học liệu tương lai.</p>
+      <p class="mb-2 leading-relaxed">• Mọi học viên mới đăng ký đều được hưởng <strong>30 ngày (1 tháng) dùng thử VIP miễn phí không giới hạn</strong> tính năng.<br>• Bảng giá các gói VIP (1 Tháng, 1 Năm, Trọn Đời) được niêm yết công khai tại mục Nâng Cấp VIP, cam kết không phát sinh bất kỳ phụ phí ẩn nào.<br>• Giá gói trọn đời được bảo lưu quyền lợi vĩnh viễn bao gồm toàn bộ cập nhật học liệu tương lai.</p>
     `
   },
   payment: {
