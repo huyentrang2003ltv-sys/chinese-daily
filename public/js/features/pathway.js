@@ -2150,3 +2150,9 @@ function renderHsk30DedicatedCards(container) {
   `;
   if (window.lucide) lucide.createIcons();
 }
+
+if (typeof window !== 'undefined') {
+  window.renderHsk30DedicatedTab = renderHsk30DedicatedTab;
+  window.filterHsk30DedicatedLevel = filterHsk30DedicatedLevel;
+  window.openHsk30LessonModal = openHsk30LessonModal;
+}

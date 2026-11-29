@@ -504,11 +504,11 @@
 
             <button 
               type="button"
-              onclick="switchTab('pathway')" 
+              onclick="switchTab('hsk30')" 
               class="py-3.5 px-5 rounded-2xl bg-white/15 hover:bg-white/25 border border-amber-300/40 text-amber-100 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               title="Xem bản đồ toàn bộ 68 bài học phân theo cấp độ HSK 1 đến 4"
             >
-              <i data-lucide="map" class="w-4 h-4 text-amber-300"></i>
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300"></i>
               <span>Xem Bản Đồ 68 Bài</span>
             </button>
 
@@ -539,7 +539,7 @@
               </p>
             </div>
           </div>
-          <button onclick="switchTab('pathway')" class="hidden sm:flex items-center gap-1 text-xs font-bold text-[#8B1E1E] dark:text-amber-400 hover:underline">
+          <button onclick="switchTab('hsk30')" class="hidden sm:flex items-center gap-1 text-xs font-bold text-[#8B1E1E] dark:text-amber-400 hover:underline">
             <span>Chi tiết lộ trình</span>
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
@@ -562,53 +562,53 @@
           </div>
 
           <!-- Station 1: HSK 1 -->
-          <div onclick="if(typeof renderPathwayLessonsView==='function') renderPathwayLessonsView('1'); switchTab('pathway');" class="p-4 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-emerald-200/90 dark:border-stone-700 hover:border-emerald-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
+          <div onclick="if(typeof filterHsk30DedicatedLevel==='function') filterHsk30DedicatedLevel(1); switchTab('hsk30');" class="p-4 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-emerald-200/90 dark:border-stone-700 hover:border-emerald-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl group-hover:scale-110 transition-transform">🌱</span>
               <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Sơ cấp 1</span>
             </div>
             <div>
               <h4 class="font-bold text-sm text-stone-900 dark:text-stone-100">Trạm 1: HSK 1</h4>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">9 Bài học • 150 Từ vựng nền tảng</p>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">15 Bài học • 500 Từ vựng nền tảng</p>
             </div>
-            <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 9 bài học →</span>
+            <span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 15 bài học →</span>
           </div>
 
           <!-- Station 2: HSK 2 -->
-          <div onclick="if(typeof renderPathwayLessonsView==='function') renderPathwayLessonsView('2'); switchTab('pathway');" class="p-4 rounded-2xl bg-sky-50/70 hover:bg-sky-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-sky-200/90 dark:border-stone-700 hover:border-sky-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
+          <div onclick="if(typeof filterHsk30DedicatedLevel==='function') filterHsk30DedicatedLevel(2); switchTab('hsk30');" class="p-4 rounded-2xl bg-sky-50/70 hover:bg-sky-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-sky-200/90 dark:border-stone-700 hover:border-sky-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl group-hover:scale-110 transition-transform">🌿</span>
               <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">Giao tiếp</span>
             </div>
             <div>
               <h4 class="font-bold text-sm text-stone-900 dark:text-stone-100">Trạm 2: HSK 2</h4>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">13 Bài học • 300 Từ • Đời sống</p>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">15 Bài học • 772 Từ • Đời sống</p>
             </div>
-            <span class="text-[10px] font-bold text-sky-700 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 13 bài học →</span>
+            <span class="text-[10px] font-bold text-sky-700 dark:text-sky-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 15 bài học →</span>
           </div>
 
           <!-- Station 3: HSK 3 -->
-          <div onclick="if(typeof renderPathwayLessonsView==='function') renderPathwayLessonsView('3'); switchTab('pathway');" class="p-4 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-indigo-200/90 dark:border-stone-700 hover:border-indigo-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
+          <div onclick="if(typeof filterHsk30DedicatedLevel==='function') filterHsk30DedicatedLevel(3); switchTab('hsk30');" class="p-4 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-indigo-200/90 dark:border-stone-700 hover:border-indigo-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl group-hover:scale-110 transition-transform">🌳</span>
               <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">Thực chiến</span>
             </div>
             <div>
               <h4 class="font-bold text-sm text-stone-900 dark:text-stone-100">Trạm 3: HSK 3</h4>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">26 Bài học • 600 Từ • Làm việc & du lịch</p>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">18 Bài học • 973 Từ • Làm việc & du lịch</p>
             </div>
-            <span class="text-[10px] font-bold text-indigo-700 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 26 bài học →</span>
+            <span class="text-[10px] font-bold text-indigo-700 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 18 bài học →</span>
           </div>
 
           <!-- Station 4: HSK 4 -->
-          <div onclick="if(typeof renderPathwayLessonsView==='function') renderPathwayLessonsView('4'); switchTab('pathway');" class="p-4 rounded-2xl bg-purple-50/70 hover:bg-purple-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-purple-200/90 dark:border-stone-700 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
+          <div onclick="if(typeof filterHsk30DedicatedLevel==='function') filterHsk30DedicatedLevel(4); switchTab('hsk30');" class="p-4 rounded-2xl bg-purple-50/70 hover:bg-purple-100/70 dark:bg-stone-800/60 dark:hover:bg-stone-800 border border-purple-200/90 dark:border-stone-700 hover:border-purple-400 transition-all cursor-pointer group flex flex-col justify-between space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-2xl group-hover:scale-110 transition-transform">🚀</span>
               <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Chuyên sâu</span>
             </div>
             <div>
               <h4 class="font-bold text-sm text-stone-900 dark:text-stone-100">Trạm 4: HSK 4</h4>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">20 Bài học • 1200 Từ • Thuyết trình</p>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">20 Bài học • 1000 Từ • Thuyết trình</p>
             </div>
             <span class="text-[10px] font-bold text-purple-700 dark:text-purple-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-1">Xem 20 bài học →</span>
           </div>
