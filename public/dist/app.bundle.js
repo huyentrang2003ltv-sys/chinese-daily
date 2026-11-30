@@ -10413,27 +10413,16 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '盐': 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=600&q=80',
     '糖': 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80',
     '白糖': 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80',
-    '油': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
     '食用油': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
     '醋': 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
     '酱油': 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
 
     // Phương pháp nấu ăn & Bếp núc
-    '烤': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
     '烤肉': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
-    '炒': 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80',
-    '炒菜': 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80',
-    '煮': 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80',
-    '煎': 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
-    '蒸': 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80',
-    '切': 'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=80',
 
     // Nhà cửa, phòng ốc & Nội thất
-    '房': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
     '房子': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
-    '租房': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
     '门': 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80',
-    '窗': 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80',
     '窗户': 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80',
     '床': 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80',
     '桌子': 'https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?auto=format&fit=crop&w=600&q=80',
@@ -10446,11 +10435,6 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '冰箱': 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80',
     '电视': 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80',
     '洗衣机': 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80',
-    '旁': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
-    '旁边': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
-    '间': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
-    '倒': 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
-    '中间': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
 
     // Rau củ & Thịt tươi
     '白菜': 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
@@ -11380,11 +11364,12 @@ function renderTopicDictionary(reset = false) {
       const badgeStyle = levelBadgeStyles[item.level] || 'bg-amber-100 text-amber-900 border-amber-200';
       const topic = getTopicInfo(item.topicId);
       const illust = (isShowImages && typeof window.getWordIllustration === 'function') ? window.getWordIllustration(item) : null;
+      const hasSpecificImage = illust && illust.url && illust.isSpecific;
 
       card.className = 'glass-card rounded-2xl p-4 sm:p-5 border border-amber-200/80 dark:border-stone-700 bg-white dark:bg-[#161B22] flex flex-col justify-between hover:border-amber-500 dark:hover:border-amber-600 transition-all shadow-xs hover:shadow-md group/card';
       card.innerHTML = `
         <div>
-          ${illust && illust.url ? `
+          ${hasSpecificImage ? `
             <div class="relative w-full h-32 sm:h-36 rounded-xl overflow-hidden mb-3 bg-stone-100 dark:bg-stone-800 border border-amber-100/80 dark:border-stone-700/80 group/img">
               <img 
                 src="${illust.url}" 
@@ -11502,7 +11487,7 @@ function renderTopicDictionary(reset = false) {
         <td class="py-3 px-3 sm:px-4 text-center text-xs font-mono text-stone-400">${globalIdx}</td>
         <td class="py-2.5 px-3 text-center">
           <div onclick="openWordModal(${jsArg(item.title)}, ${jsArg(item.pinyin)}, ${jsArg(item.meaning || '')})" class="w-10 h-10 mx-auto rounded-lg overflow-hidden border border-amber-200/80 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 cursor-pointer hover:border-amber-500 transition-colors shadow-2xs group/tb" title="Xem chi tiết & ảnh minh họa">
-            ${illust && illust.url ? `
+            ${illust && illust.url && illust.isSpecific ? `
               <img src="${illust.url}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover/tb:scale-110 transition-transform duration-300" onerror="this.outerHTML='<span class=\"text-sm flex items-center justify-center h-full\">${escapeHtml(topic.icon || '🏷️')}</span>'"/>
             ` : `
               <span class="text-sm flex items-center justify-center h-full">${escapeHtml(topic.icon || '🏷️')}</span>
@@ -13981,7 +13966,7 @@ async function openWordModalByTitle(title) {
   if (imgDisplay) {
     if (typeof window.getWordIllustration === 'function') {
       const illust = window.getWordIllustration(word);
-      if (illust && illust.url) {
+      if (illust && illust.url && illust.isSpecific) {
         imgDisplay.innerHTML = `<img src="${illust.url}" alt="${cleanTitle}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shadow-2xs border border-amber-300/80" onerror="this.outerHTML='🏮'"/>`;
       } else {
         imgDisplay.innerText = word.image || '🏮';

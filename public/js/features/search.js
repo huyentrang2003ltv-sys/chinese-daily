@@ -745,7 +745,7 @@ async function openWordModalByTitle(title) {
   if (imgDisplay) {
     if (typeof window.getWordIllustration === 'function') {
       const illust = window.getWordIllustration(word);
-      if (illust && illust.url) {
+      if (illust && illust.url && illust.isSpecific) {
         imgDisplay.innerHTML = `<img src="${illust.url}" alt="${cleanTitle}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shadow-2xs border border-amber-300/80" onerror="this.outerHTML='🏮'"/>`;
       } else {
         imgDisplay.innerText = word.image || '🏮';

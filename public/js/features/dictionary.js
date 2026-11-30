@@ -705,11 +705,12 @@ function renderTopicDictionary(reset = false) {
       const badgeStyle = levelBadgeStyles[item.level] || 'bg-amber-100 text-amber-900 border-amber-200';
       const topic = getTopicInfo(item.topicId);
       const illust = (isShowImages && typeof window.getWordIllustration === 'function') ? window.getWordIllustration(item) : null;
+      const hasSpecificImage = illust && illust.url && illust.isSpecific;
 
       card.className = 'glass-card rounded-2xl p-4 sm:p-5 border border-amber-200/80 dark:border-stone-700 bg-white dark:bg-[#161B22] flex flex-col justify-between hover:border-amber-500 dark:hover:border-amber-600 transition-all shadow-xs hover:shadow-md group/card';
       card.innerHTML = `
         <div>
-          ${illust && illust.url ? `
+          ${hasSpecificImage ? `
             <div class="relative w-full h-32 sm:h-36 rounded-xl overflow-hidden mb-3 bg-stone-100 dark:bg-stone-800 border border-amber-100/80 dark:border-stone-700/80 group/img">
               <img 
                 src="${illust.url}" 
@@ -827,7 +828,7 @@ function renderTopicDictionary(reset = false) {
         <td class="py-3 px-3 sm:px-4 text-center text-xs font-mono text-stone-400">${globalIdx}</td>
         <td class="py-2.5 px-3 text-center">
           <div onclick="openWordModal(${jsArg(item.title)}, ${jsArg(item.pinyin)}, ${jsArg(item.meaning || '')})" class="w-10 h-10 mx-auto rounded-lg overflow-hidden border border-amber-200/80 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 cursor-pointer hover:border-amber-500 transition-colors shadow-2xs group/tb" title="Xem chi tiết & ảnh minh họa">
-            ${illust && illust.url ? `
+            ${illust && illust.url && illust.isSpecific ? `
               <img src="${illust.url}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover/tb:scale-110 transition-transform duration-300" onerror="this.outerHTML='<span class=\"text-sm flex items-center justify-center h-full\">${escapeHtml(topic.icon || '🏷️')}</span>'"/>
             ` : `
               <span class="text-sm flex items-center justify-center h-full">${escapeHtml(topic.icon || '🏷️')}</span>
