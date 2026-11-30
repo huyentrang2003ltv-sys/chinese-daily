@@ -16,7 +16,7 @@
       desc: 'Kho từ vựng 14,605+ từ kèm hình ảnh trực quan, chuẩn hóa phát âm Bắc Kinh và tập viết nét.'
     },
     daily: {
-      url: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=1200&q=80',
+      url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
       titleZh: '日常生活与个人',
       titleVi: 'Đời Sống Hàng Ngày & Cá Nhân',
       desc: 'Gia đình, trường học, ăn uống, trang phục, nhà cửa, sức khỏe và thói quen thường nhật.'
@@ -173,6 +173,226 @@
       url: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1000&q=80',
       titleZh: '人身财产与保险',
       accent: 'from-blue-800 to-cyan-950'
+    },
+    'tu_vung_chu_de_cac_loai_gia_vi': {
+      url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '调味品与香料',
+      accent: 'from-amber-800 to-red-950'
+    },
+    'tu_vung_chu_de_thue_nha': {
+      url: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '租房与房屋租赁',
+      accent: 'from-stone-800 to-amber-900'
+    },
+    'tu_vung_chu_de_nau_an': {
+      url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '烹饪与厨房烹调',
+      accent: 'from-orange-800 to-amber-950'
+    },
+    'tu_vung_chu_de_goi_do_uong': {
+      url: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '饮品与酒水点单',
+      accent: 'from-teal-800 to-emerald-950'
+    },
+    'tu_vung_ve_mon_an': {
+      url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '菜肴与中华美食',
+      accent: 'from-amber-700 to-red-950'
+    },
+    'tu_vung_rau_cu_qua': {
+      url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '蔬菜与生鲜果蔬',
+      accent: 'from-emerald-700 to-teal-900'
+    },
+    'tu_vung_ve_cac_loai_thit': {
+      url: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '肉类与生鲜食材',
+      accent: 'from-rose-800 to-red-950'
+    },
+    'tu_vung_chu_de_hai_san': {
+      url: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '海鲜与水产水味',
+      accent: 'from-blue-800 to-cyan-950'
+    },
+    'tu_vung_noi_that_ngoai_that': {
+      url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '家具与室内软装',
+      accent: 'from-amber-800 to-stone-900'
+    },
+    'tu_vung_chu_de_phong_tam': {
+      url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '卫浴与洗漱空间',
+      accent: 'from-sky-800 to-slate-900'
+    },
+    'tu_vung_chu_de_gia_dinh': {
+      url: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '家庭家庭成员与亲属',
+      accent: 'from-amber-700 to-rose-950'
+    },
+    'tu_vung_chu_de_banh_keo': {
+      url: 'https://images.unsplash.com/photo-1582293041079-7814c2f12063?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '甜品点心与糖果',
+      accent: 'from-pink-800 to-purple-950'
+    },
+    'tu_vung_chu_de_my_pham': {
+      url: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '美妆与护肤品',
+      accent: 'from-rose-800 to-pink-950'
+    },
+    'tu_vung_ten_cac_loai_hoa': {
+      url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '花卉与植物花朵',
+      accent: 'from-pink-700 to-rose-950'
+    },
+    'tu_vung_chu_de_mau_sac': {
+      url: 'https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '色彩与视觉颜色',
+      accent: 'from-indigo-800 to-purple-950'
+    },
+    'tu_vung_chu_de_giao_thong': {
+      url: 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '城市交通与出行',
+      accent: 'from-blue-700 to-slate-950'
+    },
+    'tu_vung_chu_de_the_thao': {
+      url: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '体育运动与竞赛',
+      accent: 'from-emerald-700 to-sky-950'
+    },
+    'tu_vung_nha_hang_khach_san': {
+      url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '酒店与餐饮服务',
+      accent: 'from-amber-700 to-stone-900'
+    },
+    'tu_vung_ve_dien_thoai': {
+      url: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '智能手机与通信',
+      accent: 'from-indigo-800 to-blue-950'
+    },
+    'tu_vung_chu_de_bat_dong_san': {
+      url: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '房地产与楼盘物业',
+      accent: 'from-teal-800 to-slate-900'
+    },
+    'tu_vung_o_to_phu_tung_o_to': {
+      url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '汽车与汽配零件',
+      accent: 'from-red-800 to-stone-900'
+    },
+    'tu_vung_linh_kien_phu_tung_xe_may': {
+      url: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '摩托车与机车配件',
+      accent: 'from-orange-800 to-stone-900'
+    },
+    'tu_vung_chuyen_nganh_co_khi': {
+      url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '机械加工与模具',
+      accent: 'from-stone-800 to-amber-950'
+    },
+    'tu_vung_van_phong_pham': {
+      url: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '办公用品与文具',
+      accent: 'from-amber-700 to-stone-800'
+    },
+    'tu_vung_chu_de_chup_anh': {
+      url: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '摄影与照相器材',
+      accent: 'from-slate-800 to-stone-950'
+    },
+    'tu_vung_chu_de_bong_da': {
+      url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '足球运动与比赛',
+      accent: 'from-emerald-700 to-stone-900'
+    },
+    'tu_vung_chu_de_bong_ro': {
+      url: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '篮球运动与赛事',
+      accent: 'from-amber-600 to-orange-950'
+    },
+    'tu_vung_chu_de_du_lich': {
+      url: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '环球旅行与度假',
+      accent: 'from-sky-700 to-blue-950'
+    },
+    'tu_vung_chu_de_may_bay_san_bay': {
+      url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '民航客机与机场',
+      accent: 'from-blue-700 to-indigo-950'
+    },
+    'tu_vung_chu_de_ben_xe_khach': {
+      url: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '客运总站与长途车',
+      accent: 'from-amber-700 to-stone-900'
+    },
+    'tu_vung_chuyen_nghanh_spa': {
+      url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '水疗养生与按摩',
+      accent: 'from-teal-800 to-emerald-950'
+    },
+    'tu_vung_vat_lieu_xay_dung': {
+      url: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '建筑工程与建材',
+      accent: 'from-amber-800 to-stone-900'
+    },
+    'tu_vung_chuyen_nganh_sat_thep': {
+      url: 'https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '钢铁冶炼与型材',
+      accent: 'from-slate-800 to-stone-950'
+    },
+    'tu_vung_chu_de_tinh_yeu_ngon_tinh': {
+      url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '恋爱甜蜜与情感',
+      accent: 'from-pink-700 to-rose-950'
+    },
+    'tu_vung_ve_tinh_cach_cam_xuc': {
+      url: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '心境情绪与性格',
+      accent: 'from-amber-700 to-purple-950'
+    },
+    'tu_vung_cuoi_hoi': {
+      url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '婚礼婚庆与良缘',
+      accent: 'from-red-700 to-rose-950'
+    },
+    'tu_vung_chu_de_giang_sinh': {
+      url: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '圣诞佳节与冬日',
+      accent: 'from-emerald-800 to-red-950'
+    },
+    'tu_vung_picnic_da_ngoai': {
+      url: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '野餐露营与郊游',
+      accent: 'from-emerald-700 to-amber-900'
+    },
+    'tu_vung_ten_cac_loai_nam': {
+      url: 'https://images.unsplash.com/photo-1504544750208-dc0358e5397c?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '食用菌类与鲜蕈',
+      accent: 'from-stone-800 to-amber-950'
+    },
+    'tu_vung_ten_cac_loai_gao': {
+      url: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '五谷稻谷与大米',
+      accent: 'from-amber-600 to-yellow-950'
+    },
+    'tu_vung_chu_de_cat_toc': {
+      url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '理发美发与造型',
+      accent: 'from-stone-800 to-amber-950'
+    },
+    'tu_vung_chuyen_nghanh_luat': {
+      url: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '法律条文与司法',
+      accent: 'from-slate-800 to-stone-950'
+    },
+    'tu_vung_ve_moi_truong': {
+      url: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '生态环保与自然',
+      accent: 'from-emerald-700 to-teal-950'
+    },
+    'tu_vung_chu_de_thoi_gian_va_thoi_tiet': {
+      url: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '时令四季与天气',
+      accent: 'from-sky-700 to-blue-950'
     }
   };
 
@@ -260,7 +480,83 @@
     '雨': 'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=600&q=80',
     '雪': 'https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=600&q=80',
     '花': 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80',
-    '树': 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=600&q=80'
+    '树': 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=600&q=80',
+
+    // Gia vị & Nguyên liệu nấu ăn
+    '葱': 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80',
+    '洋葱': 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80',
+    '蒜': 'https://images.unsplash.com/photo-1615485290740-4c330756770f?auto=format&fit=crop&w=600&q=80',
+    '大蒜': 'https://images.unsplash.com/photo-1615485290740-4c330756770f?auto=format&fit=crop&w=600&q=80',
+    '姜': 'https://images.unsplash.com/photo-1615485290875-9e6b528e0861?auto=format&fit=crop&w=600&q=80',
+    '生姜': 'https://images.unsplash.com/photo-1615485290875-9e6b528e0861?auto=format&fit=crop&w=600&q=80',
+    '辣椒': 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=600&q=80',
+    '胡椒': 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80',
+    '盐': 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=600&q=80',
+    '糖': 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80',
+    '白糖': 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80',
+    '油': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
+    '食用油': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
+    '醋': 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
+    '酱油': 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
+
+    // Phương pháp nấu ăn & Bếp núc
+    '烤': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
+    '烤肉': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
+    '炒': 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80',
+    '炒菜': 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80',
+    '煮': 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80',
+    '煎': 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
+    '蒸': 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80',
+    '切': 'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=80',
+
+    // Nhà cửa, phòng ốc & Nội thất
+    '房': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+    '房子': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+    '租房': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+    '门': 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80',
+    '窗': 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80',
+    '窗户': 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80',
+    '床': 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80',
+    '桌子': 'https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?auto=format&fit=crop&w=600&q=80',
+    '椅子': 'https://images.unsplash.com/photo-1580481077195-c2668b813b2d?auto=format&fit=crop&w=600&q=80',
+    '沙发': 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80',
+    '厨房': 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80',
+    '阳台': 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
+    '卫生间': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80',
+    '空调': 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80',
+    '冰箱': 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80',
+    '电视': 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80',
+    '洗衣机': 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80',
+    '旁边': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+    '中间': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+
+    // Rau củ & Thịt tươi
+    '白菜': 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
+    '土豆': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80',
+    '西红柿': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
+    '番茄': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
+    '黄瓜': 'https://images.unsplash.com/photo-1449339854873-750e6913301b?auto=format&fit=crop&w=600&q=80',
+    '胡萝卜': 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80',
+    '蘑菇': 'https://images.unsplash.com/photo-1504544750208-dc0358e5397c?auto=format&fit=crop&w=600&q=80',
+    '玉米': 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80',
+    '猪肉': 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80',
+    '羊肉': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+    '鸭肉': 'https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=600&q=80',
+    '鸡蛋': 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80',
+    '虾': 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80',
+    '螃蟹': 'https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&w=600&q=80',
+
+    // Đồ uống & Thời trang
+    '水': 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=600&q=80',
+    '果汁': 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
+    '可乐': 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80',
+    '红酒': 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80',
+    '豆浆': 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80',
+    '裤子': 'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80',
+    '外套': 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
+    '袜子': 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80',
+    '手套': 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',
+    '围巾': 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=600&q=80'
   };
 
   /** Lấy thông tin ảnh minh họa cho một từ vựng bất kỳ */
@@ -280,7 +576,14 @@
 
     // 2. Check semantic substring match
     for (const [kw, imgUrl] of Object.entries(CONCRETE_WORD_IMAGES)) {
-      if (cleanTitle.includes(kw) || kw.includes(cleanTitle)) {
+      if (kw.length >= 2 && cleanTitle.includes(kw)) {
+        return {
+          url: imgUrl,
+          isSpecific: true,
+          caption: `${item.title} - ${item.meaning || ''}`
+        };
+      }
+      if (cleanTitle.length >= 2 && kw.includes(cleanTitle) && kw.length <= cleanTitle.length + 1) {
         return {
           url: imgUrl,
           isSpecific: true,
