@@ -9749,7 +9749,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
       accent: 'from-amber-800 to-red-950'
     },
     'tu_vung_chu_de_con_vat_dong_vat': {
-      url: 'https://images.unsplash.com/photo-1474511320723-9a56873ee67b?auto=format&fit=crop&w=1000&q=80',
+      url: 'https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&w=1000&q=80',
       titleZh: '飞禽走兽与动物',
       accent: 'from-emerald-800 to-stone-900'
     },
@@ -9784,7 +9784,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
       accent: 'from-blue-800 to-indigo-950'
     },
     'tu_vung_chuyen_nganh_han_xi': {
-      url: 'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80',
+      url: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80',
       titleZh: '焊接工艺与机械',
       accent: 'from-orange-700 to-stone-900'
     },
@@ -9924,7 +9924,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
       accent: 'from-slate-800 to-stone-950'
     },
     'tu_vung_chu_de_bong_da': {
-      url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80',
+      url: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1000&q=80',
       titleZh: '足球运动与比赛',
       accent: 'from-emerald-700 to-stone-900'
     },
@@ -9989,7 +9989,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
       accent: 'from-emerald-700 to-amber-900'
     },
     'tu_vung_ten_cac_loai_nam': {
-      url: 'https://images.unsplash.com/photo-1504544750208-dc0358e5397c?auto=format&fit=crop&w=1000&q=80',
+      url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80',
       titleZh: '食用菌类与鲜蕈',
       accent: 'from-stone-800 to-amber-950'
     },
@@ -10017,6 +10017,301 @@ window.getCurrentFlashcard = () => currentFlashcard;
       url: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1000&q=80',
       titleZh: '时令四季与天气',
       accent: 'from-sky-700 to-blue-950'
+    },
+    'separable_verbs': {
+      url: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '离合词与语法专练',
+      accent: 'from-amber-700 to-indigo-950'
+    },
+    'thanh_ngu_tuc_ngu_tieng_trung': {
+      url: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '成语俗语与中华典故',
+      accent: 'from-amber-800 to-red-950'
+    },
+    'tu_vung_ho_ten_tieng_trung': {
+      url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '中文百家姓与人名',
+      accent: 'from-rose-800 to-stone-900'
+    },
+    'measure_words': {
+      url: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '量词搭配与实用范例',
+      accent: 'from-blue-800 to-indigo-950'
+    },
+    'tu_vung_chu_de_dau_mo_dau_khi': {
+      url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '石油天然气与能源',
+      accent: 'from-stone-800 to-amber-950'
+    },
+    'tu_vung_chu_de_om_dau': {
+      url: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '疾病症状与就医问诊',
+      accent: 'from-teal-800 to-slate-900'
+    },
+    'tu_vung_nganh_nong_nghiep': {
+      url: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '农业耕作与现代田园',
+      accent: 'from-emerald-700 to-amber-900'
+    },
+    'tu_vung_chuyen_nganh_kinh_te': {
+      url: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '宏观经济与金融市场',
+      accent: 'from-blue-800 to-indigo-950'
+    },
+    'tu_vung_chuyen_nganh_nhan_su': {
+      url: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '人力资源与企业管理',
+      accent: 'from-indigo-800 to-slate-900'
+    },
+    'tu_vung_chu_de_du_tiec': {
+      url: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '商务宴会与社交礼仪',
+      accent: 'from-amber-700 to-purple-950'
+    },
+    'tu_vung_cong_viec_nghe_nghiep': {
+      url: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '职场百业与专业职务',
+      accent: 'from-blue-800 to-teal-950'
+    },
+    'tu_vung_thue_va_hai_quan': {
+      url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '海关通关与税收监管',
+      accent: 'from-blue-900 to-slate-950'
+    },
+    'tu_vung_chu_de_co_khi': {
+      url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '机械传动与零件加工',
+      accent: 'from-stone-800 to-amber-950'
+    },
+    'tu_vung_chu_de_toi_pham': {
+      url: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '刑侦司法与警务安全',
+      accent: 'from-stone-900 to-slate-950'
+    },
+    'tu_vung_chuyen_nganh_det_soi_det_may': {
+      url: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '纺织织造与纺纱面料',
+      accent: 'from-rose-800 to-stone-900'
+    },
+    'tu_vung_phim_co_trang': {
+      url: 'https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '古装影视与宫廷传统',
+      accent: 'from-red-800 to-amber-950'
+    },
+    'tu_vung_hop_dong_mua_ban': {
+      url: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '商务合同与购销协议',
+      accent: 'from-slate-800 to-blue-950'
+    },
+    'tu_vung_so_yeu_ly_lich': {
+      url: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '个人履历与求职申请',
+      accent: 'from-teal-800 to-indigo-950'
+    },
+    'tu_vung_dien_tu_dien_lanh': {
+      url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '电子元器件与制冷机电',
+      accent: 'from-cyan-900 to-blue-950'
+    },
+    'tu_vung_phong_van_xin_viec': {
+      url: 'https://images.unsplash.com/photo-1565688534245-05d6b5be184a?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '求职面试与应聘问答',
+      accent: 'from-blue-800 to-slate-900'
+    },
+    'tu_vung_thuong_hieu_noi_tieng': {
+      url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '全球名牌与知名商标',
+      accent: 'from-amber-800 to-stone-900'
+    },
+    'tu_vung_chuyen_nganh_cac_loai_vai': {
+      url: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '面料质地与布料大全',
+      accent: 'from-pink-800 to-purple-950'
+    },
+    'tu_vung_quang_cao_marketing': {
+      url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '广告策划与整合营销',
+      accent: 'from-indigo-700 to-purple-950'
+    },
+    'tu_vung_chu_de_to_tung_hinh_su': {
+      url: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '刑事诉讼与庭审辩护',
+      accent: 'from-stone-900 to-slate-950'
+    },
+    'tu_vung_phong_chay_chua_chay': {
+      url: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '消防救援与应急减灾',
+      accent: 'from-red-700 to-orange-950'
+    },
+    'tu_vung_to_chuc_chinh_tri_nha_nuoc': {
+      url: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '国家机构与政治体制',
+      accent: 'from-slate-800 to-blue-950'
+    },
+    'tu_vung_bo_phan_chuc_vu_phong_ban': {
+      url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '企业职能部门与职级',
+      accent: 'from-blue-800 to-indigo-950'
+    },
+    'tu_vung_de_buu_dien_buu_chinh': {
+      url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '邮政快递与寄件派送',
+      accent: 'from-amber-700 to-emerald-950'
+    },
+    'tu_vung_the_thao_duoi_nuoc': {
+      url: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '水上竞技与游泳运动',
+      accent: 'from-cyan-700 to-blue-950'
+    },
+    'tu_vung_nhua_cao_su': {
+      url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '橡胶高分子与塑料制造',
+      accent: 'from-slate-800 to-stone-900'
+    },
+    'tu_vung_chu_de_tennis': {
+      url: 'https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '网球运动与大满贯赛事',
+      accent: 'from-emerald-700 to-sky-950'
+    },
+    'tu_vung_chu_de_danh_golf': {
+      url: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '高尔夫球场与挥杆球艺',
+      accent: 'from-emerald-800 to-teal-950'
+    },
+    'tu_vung_chu_de_tang_le': {
+      url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '白事祭奠与追思礼仪',
+      accent: 'from-stone-800 to-slate-950'
+    },
+    'tu_vung_chu_de_cat_may_quan_ao': {
+      url: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '成衣剪裁与手工缝纫',
+      accent: 'from-amber-800 to-rose-950'
+    },
+    'tu_vung_chuyen_nganh_go': {
+      url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '木材原木与木器加工',
+      accent: 'from-amber-900 to-stone-900'
+    },
+    'tu_vung_cac_nganh_cong_nghiep': {
+      url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '重工制造与产业集群',
+      accent: 'from-slate-800 to-zinc-950'
+    },
+    'tu_vung_mua_ban_hang_online': {
+      url: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '网络电商与网购快递',
+      accent: 'from-orange-700 to-amber-950'
+    },
+    'tu_vung_chu_de_bong_chuyen': {
+      url: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '排球竞技与垫球拦网',
+      accent: 'from-blue-700 to-amber-950'
+    },
+    'tu_vung_ve_mon_dien': {
+      url: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '田径田赛与径赛奔跑',
+      accent: 'from-red-700 to-stone-900'
+    },
+    'tu_vung_cach_doc_tien_te_trong_tieng_trung': {
+      url: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '人民币与外汇货币面额',
+      accent: 'from-red-800 to-amber-950'
+    },
+    'tu_vung_chuyen_nghanh_sat_thep': {
+      url: 'https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '钢铁冶炼与轧钢型材',
+      accent: 'from-slate-800 to-stone-950'
+    },
+    'tu_vung_chu_de_bong_chay': {
+      url: 'https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '棒球运动与击球跑垒',
+      accent: 'from-amber-800 to-stone-900'
+    },
+    'tu_vung_chuyen_nganh_may_mac': {
+      url: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '服装制衣与流水车间',
+      accent: 'from-pink-800 to-slate-900'
+    },
+    'tu_vung_ve_tu_ngoai_lai': {
+      url: 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '外来词与音译借词',
+      accent: 'from-indigo-800 to-sky-950'
+    },
+    'tu_vung_khai_thac_khoang_san': {
+      url: 'https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '矿产资源与地质开采',
+      accent: 'from-stone-800 to-amber-950'
+    },
+    'tu_vung_cac_loai_than_trong_tieng_trung': {
+      url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '煤炭开采与燃料能源',
+      accent: 'from-stone-900 to-zinc-950'
+    },
+    'tu_vung_nganh_dien_nuoc_may_bom': {
+      url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '给排水与电机水泵',
+      accent: 'from-sky-800 to-stone-900'
+    },
+    'tu_vung_xuat_nhap_canh': {
+      url: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '出入境签证与边检查验',
+      accent: 'from-blue-800 to-slate-950'
+    },
+    'tu_vung_tinh_yeu_ngon_tinh': {
+      url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '甜蜜爱恋与心动情话',
+      accent: 'from-rose-700 to-pink-950'
+    },
+    'tu_vung_chu_de_cong_xuong': {
+      url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '现代工场与车间作业',
+      accent: 'from-stone-800 to-blue-950'
+    },
+    'tu_vung_video_cassette_mau': {
+      url: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '影视录像与磁带影音',
+      accent: 'from-slate-800 to-purple-950'
+    },
+    'tu_vung_ve_gioi_showbiz': {
+      url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '演艺娱乐圈与明星风采',
+      accent: 'from-purple-800 to-pink-950'
+    },
+    'tu_vung_chuyen_nghanh_kien_truc': {
+      url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '建筑规划与空间构筑',
+      accent: 'from-slate-800 to-blue-950'
+    },
+    'tu_vung_word_excel_va_powerpoint': {
+      url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '办公软件与电脑文档',
+      accent: 'from-blue-800 to-emerald-950'
+    },
+    'tu_vung_chuyen_nganh_ve_oc_vit': {
+      url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '螺钉紧固件与五金标准件',
+      accent: 'from-stone-800 to-slate-900'
+    },
+    'tu_vung_cac_loai_bot': {
+      url: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '食用面粉与淀粉粮谷',
+      accent: 'from-amber-700 to-yellow-950'
+    },
+    'tu_vung_ve_gia_cam_va_trung': {
+      url: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '家禽禽蛋与新鲜蛋品',
+      accent: 'from-amber-800 to-stone-900'
+    },
+    'tu_vung_chu_de_doc_than': {
+      url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '独立生活与单身青年',
+      accent: 'from-teal-800 to-slate-900'
+    },
+    'hoi_thoai_tieng_hoa_hang_ngay': {
+      url: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80',
+      titleZh: '日常情境与实用口语',
+      accent: 'from-amber-700 to-rose-950'
     }
   };
 
@@ -10045,7 +10340,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '茶': 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
     '咖啡': 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80',
     '牛奶': 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80',
-    '啤酒': 'https://images.unsplash.com/photo-1608270191963-89a08eb1006e?auto=format&fit=crop&w=600&q=80',
+    '啤酒': 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80',
     '牛肉': 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80',
     '鸡肉': 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80',
     '鱼': 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?auto=format&fit=crop&w=600&q=80',
@@ -10109,10 +10404,10 @@ window.getCurrentFlashcard = () => currentFlashcard;
     // Gia vị & Nguyên liệu nấu ăn
     '葱': 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80',
     '洋葱': 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80',
-    '蒜': 'https://images.unsplash.com/photo-1615485290740-4c330756770f?auto=format&fit=crop&w=600&q=80',
-    '大蒜': 'https://images.unsplash.com/photo-1615485290740-4c330756770f?auto=format&fit=crop&w=600&q=80',
-    '姜': 'https://images.unsplash.com/photo-1615485290875-9e6b528e0861?auto=format&fit=crop&w=600&q=80',
-    '生姜': 'https://images.unsplash.com/photo-1615485290875-9e6b528e0861?auto=format&fit=crop&w=600&q=80',
+    '蒜': 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=600&q=80',
+    '大蒜': 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?auto=format&fit=crop&w=600&q=80',
+    '姜': 'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80',
+    '生姜': 'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80',
     '辣椒': 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=600&q=80',
     '胡椒': 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80',
     '盐': 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=600&q=80',
@@ -10142,7 +10437,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '窗户': 'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=600&q=80',
     '床': 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80',
     '桌子': 'https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?auto=format&fit=crop&w=600&q=80',
-    '椅子': 'https://images.unsplash.com/photo-1580481077195-c2668b813b2d?auto=format&fit=crop&w=600&q=80',
+    '椅子': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80',
     '沙发': 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80',
     '厨房': 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80',
     '阳台': 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
@@ -10151,7 +10446,10 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '冰箱': 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80',
     '电视': 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80',
     '洗衣机': 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80',
+    '旁': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
     '旁边': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+    '间': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
+    '倒': 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80',
     '中间': 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
 
     // Rau củ & Thịt tươi
@@ -10161,7 +10459,7 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '番茄': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
     '黄瓜': 'https://images.unsplash.com/photo-1449339854873-750e6913301b?auto=format&fit=crop&w=600&q=80',
     '胡萝卜': 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80',
-    '蘑菇': 'https://images.unsplash.com/photo-1504544750208-dc0358e5397c?auto=format&fit=crop&w=600&q=80',
+    '蘑菇': 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80',
     '玉米': 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80',
     '猪肉': 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80',
     '羊肉': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
@@ -10171,12 +10469,12 @@ window.getCurrentFlashcard = () => currentFlashcard;
     '螃蟹': 'https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&w=600&q=80',
 
     // Đồ uống & Thời trang
-    '水': 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=600&q=80',
+    '水': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
     '果汁': 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
     '可乐': 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80',
     '红酒': 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80',
     '豆浆': 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80',
-    '裤子': 'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80',
+    '裤子': 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80',
     '外套': 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
     '袜子': 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80',
     '手套': 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',
