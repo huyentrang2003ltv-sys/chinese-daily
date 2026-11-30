@@ -255,6 +255,27 @@ const routes = {
     });
   },
 
+  'POST /api/admin/unlock-all-promo': async (req, res) => {
+    requireAdmin(req);
+    const total = accounts.unlockAllUsersAndGrantOneMonthFree();
+    sendJson(res, 200, {
+      ok: true,
+      message: `Đã mở khóa và kích hoạt miễn phí 1 tháng VIP thành công cho toàn bộ ${total} tài khoản.`
+    });
+  },
+
+  'POST /api/admin/toggle-inactivity-lock': async (req, res) => {
+    requireAdmin(req);
+    const body = await readJson(req);
+    const enabled = Boolean(body.enabled);
+    accounts.setInactivityLockEnabled(enabled);
+    sendJson(res, 200, {
+      ok: true,
+      enabled: accounts.isInactivityLockEnabled(),
+      message: enabled ? 'Đã bật lại chế độ tự động khóa sau 3 ngày vắng mặt.' : 'Đã tạm dừng tính năng khóa sau 3 ngày không đăng nhập.'
+    });
+  },
+
   'POST /api/admin/reset-password': async (req, res) => {
     requireAdmin(req);
     const body = await readJson(req);

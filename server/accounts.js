@@ -127,28 +127,47 @@ function importLegacyUsers() {
   return users;
 }
 
-function grantPromotionalThirtyDaysTrial() {
+function unlockAllUsersAndGrantOneMonthFree() {
   const all = store.get();
-  if (!Array.isArray(all)) return;
+  if (!Array.isArray(all)) return 0;
   const now = new Date().toISOString();
   let modified = false;
   all.forEach(u => {
-    if (!u || u.role === 'admin' || u.vipTier === 'lifetime') return;
-    const trialEnd = new Date(u.trialStartedAt || u.createdAt || 0).getTime() + TRIAL_DAYS * DAY_MS;
-    if (trialEnd - Date.now() < 28 * DAY_MS) {
-      u.trialStartedAt = now;
-      if (u.vipTier === 'expired') u.vipTier = null;
-      if (u.isLocked) {
-        u.isLocked = false;
-        u.lockReason = null;
-        u.lockedAt = null;
-      }
+    if (!u) return;
+    // 1. Luôn mở khóa cho tất cả các tài khoản đang bị tạm khóa
+    if (u.isLocked) {
+      u.isLocked = false;
+      u.lockReason = null;
+      u.lockedAt = null;
+      u.lastActiveAt = now;
       modified = true;
-      syncUser(u);
     }
+    // Giữ nguyên quyền hệ thống cho Admin và Lifetime VIP
+    if (u.role === 'admin' || u.vipTier === 'lifetime') return;
+
+    // 2. Mở khóa Free 1 tháng (30 ngày) cho tất cả tài khoản
+    u.trialStartedAt = now;
+    if (u.vipTier === 'expired') {
+      u.vipTier = null;
+      modified = true;
+    }
+    if ((u.vipTier === 'monthly' || u.vipTier === 'yearly') && u.vipExpiresAt) {
+      const currentExpires = new Date(u.vipExpiresAt).getTime();
+      const thirtyDaysFromNow = Date.now() + TRIAL_DAYS * DAY_MS;
+      if (currentExpires < thirtyDaysFromNow) {
+        u.vipExpiresAt = new Date(thirtyDaysFromNow).toISOString();
+        modified = true;
+      }
+    }
+    modified = true;
+    syncUser(u);
   });
   if (modified) store.save();
+  return all.length;
 }
+
+// Giữ alias cho tương thích ngược
+const grantPromotionalThirtyDaysTrial = unlockAllUsersAndGrantOneMonthFree;
 
 if (!Array.isArray(store.get())) {
   store.set(importLegacyUsers());
@@ -157,7 +176,7 @@ if (!Array.isArray(store.get())) {
 if (Array.isArray(store.get())) {
   store.get().forEach(u => syncUser(u));
   ensureAdminAccounts();
-  grantPromotionalThirtyDaysTrial();
+  unlockAllUsersAndGrantOneMonthFree();
 }
 
 const users = () => store.get();
@@ -179,10 +198,21 @@ const findByName = name => {
 const findById = id => users().find(u => u.id === id) || null;
 
 const INACTIVITY_LOCK_DAYS = 3;
+// Tạm dừng tính năng khóa tài khoản sau 3 ngày không đăng nhập để tối ưu trải nghiệm và tăng tương tác học viên
+let INACTIVITY_LOCK_ENABLED = false;
+
+function setInactivityLockEnabled(enabled) {
+  INACTIVITY_LOCK_ENABLED = Boolean(enabled);
+}
+
+function isInactivityLockEnabled() {
+  return INACTIVITY_LOCK_ENABLED;
+}
 
 function checkInactivityLock(user) {
   if (!user || user.role === 'admin') return false;
   if (user.isLocked) return true;
+  if (!INACTIVITY_LOCK_ENABLED) return false;
   const lastActive = user.lastActiveAt ? new Date(user.lastActiveAt).getTime() : new Date(user.createdAt || Date.now()).getTime();
   const diffDays = (Date.now() - lastActive) / DAY_MS;
   if (diffDays > INACTIVITY_LOCK_DAYS) {
@@ -522,5 +552,9 @@ module.exports = {
   findByGoogleSub,
   ADMIN_EMAILS,
   isSystemAdminEmail,
-  ensureAdminAccounts
+  ensureAdminAccounts,
+  unlockAllUsersAndGrantOneMonthFree,
+  grantPromotionalThirtyDaysTrial,
+  setInactivityLockEnabled,
+  isInactivityLockEnabled
 };

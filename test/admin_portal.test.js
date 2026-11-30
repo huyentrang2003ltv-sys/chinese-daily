@@ -311,6 +311,7 @@ test('Admin Portal & RBAC Security Suite', async (t) => {
     assert.equal(typeof sandbox.window.handleAdminSearch, 'function');
     assert.equal(typeof sandbox.window.adminSetUserVip, 'function');
     assert.equal(typeof sandbox.window.adminUnlockUser, 'function');
+    assert.equal(typeof sandbox.window.adminUnlockAllPromo, 'function');
     assert.equal(typeof sandbox.window.adminPromptResetPassword, 'function');
     assert.equal(typeof sandbox.window.adminSendTelegramPing, 'function');
     assert.equal(typeof sandbox.window.adminSaveBroadcast, 'function');

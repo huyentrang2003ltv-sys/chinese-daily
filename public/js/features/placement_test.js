@@ -310,8 +310,14 @@ window.startRecommendedLearning = function (targetTab) {
 // 2. Inactivity Lock Modal Check & Display
 // -------------------------------------------------------------
 window.checkUserInactivityLock = function (user) {
-  if (!user || user.role === 'admin') return;
-  if (!user.isLocked) return;
+  const existingOverlay = document.getElementById('accountLockedOverlay');
+  if (!user || user.role === 'admin' || !user.isLocked) {
+    if (existingOverlay) {
+      existingOverlay.style.display = 'none';
+      existingOverlay.remove();
+    }
+    return;
+  }
 
   let overlay = document.getElementById('accountLockedOverlay');
   if (!overlay) {

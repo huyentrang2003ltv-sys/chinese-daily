@@ -464,9 +464,13 @@
               ` : ''}
             </div>
 
-            <!-- Result Count & Quick Reset -->
-            <div class="flex items-center gap-2 text-xs text-stone-500">
+            <!-- Result Count & Quick Reset & Global Unlock Action -->
+            <div class="flex items-center gap-2 text-xs text-stone-500 flex-wrap">
               <span>Hiển thị <strong>${filtered.length}</strong> / ${users.length} học viên</span>
+              <button onclick="window.adminUnlockAllPromo()" class="ml-2 px-3 py-1 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-600 to-emerald-600 hover:from-amber-700 hover:to-emerald-700 text-white shadow-sm flex items-center gap-1.5 cursor-pointer" title="Mở khóa tài khoản bị khóa và tặng 30 ngày VIP cho toàn bộ học viên">
+                <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+                <span>🎁 Mở Khóa & Tặng 1 Tháng Cho Tất Cả</span>
+              </button>
             </div>
           </div>
 
@@ -1006,6 +1010,19 @@
     }
   }
 
+  async function adminUnlockAllPromo() {
+    if (!confirm('Bạn có chắc chắn muốn mở khóa và tặng 1 tháng VIP (30 ngày) cho TOÀN BỘ học viên?')) return;
+    try {
+      const result = await safeApiRequest('/api/admin/unlock-all-promo', {
+        method: 'POST'
+      });
+      safeNotify(result.message || 'Đã mở khóa và tặng 1 tháng free cho toàn bộ học viên!', 'success');
+      loadAdminPortalData(true);
+    } catch (err) {
+      safeNotify(err.message || 'Lỗi thao tác mở khóa toàn bộ', 'error');
+    }
+  }
+
   async function adminPromptResetPassword(email, name) {
     const newPass = prompt(`Nhập mật khẩu mới cho học viên ${name} (${email})\n(Yêu cầu tối thiểu 8 ký tự):`);
     if (!newPass) return;
@@ -1151,6 +1168,7 @@
   window.updateBroadcastPreview = updateBroadcastPreview;
   window.adminSetUserVip = adminSetUserVip;
   window.adminUnlockUser = adminUnlockUser;
+  window.adminUnlockAllPromo = adminUnlockAllPromo;
   window.adminPromptResetPassword = adminPromptResetPassword;
   window.adminSendTelegramPing = adminSendTelegramPing;
   window.adminSaveBroadcast = adminSaveBroadcast;

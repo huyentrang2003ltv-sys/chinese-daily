@@ -25,7 +25,7 @@ test('Account & Inactivity Logic', async (t) => {
     assert.ok(foundDname);
   });
 
-  await t.test('2. Checks 3-day inactivity lock and unlocking mechanism', () => {
+  await t.test('2. Checks 3-day inactivity lock pause and unlocking mechanism', () => {
     const student = accounts.createUser({
       username: 'NguyenVanTest',
       name: 'Nguyễn Văn Test',
@@ -41,7 +41,13 @@ test('Account & Inactivity Logic', async (t) => {
     const fourDaysAgo = new Date(Date.now() - 4 * 24 * 3600 * 1000).toISOString();
     student.lastActiveAt = fourDaysAgo;
 
-    // checkInactivityLock should now trigger lock
+    // Feature is paused: checkInactivityLock returns false and does NOT lock
+    assert.equal(accounts.isInactivityLockEnabled(), false);
+    assert.equal(accounts.checkInactivityLock(student), false);
+    assert.equal(student.isLocked, false);
+
+    // When explicitly enabled, checkInactivityLock triggers lock
+    accounts.setInactivityLockEnabled(true);
     const isLocked = accounts.checkInactivityLock(student);
     assert.equal(isLocked, true);
     assert.equal(student.isLocked, true);
@@ -60,7 +66,42 @@ test('Account & Inactivity Logic', async (t) => {
     const pubAfterUnlock = accounts.publicUser(student);
     assert.equal(pubAfterUnlock.isLocked, false);
 
+    // Restore paused state
+    accounts.setInactivityLockEnabled(false);
+    assert.equal(accounts.isInactivityLockEnabled(), false);
+
     // Clean up test users to prevent polluting storage
+    const list = accounts.users();
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (list[i].email && list[i].email.endsWith('@example.com')) {
+        list.splice(i, 1);
+      }
+    }
+  });
+
+  await t.test('3. unlockAllUsersAndGrantOneMonthFree unlocks all locked accounts and grants 30 days', () => {
+    const dummy = accounts.createUser({
+      username: 'DummyLockedUser',
+      name: 'Dummy Locked User',
+      email: 'dummy_locked@example.com',
+      password: 'password123'
+    });
+    dummy.isLocked = true;
+    dummy.lockReason = 'Tài khoản bị tạm khóa do quá 3 ngày liên tục';
+    dummy.vipTier = 'expired';
+
+    accounts.unlockAllUsersAndGrantOneMonthFree();
+
+    assert.equal(dummy.isLocked, false);
+    assert.equal(dummy.lockReason, null);
+    assert.equal(dummy.vipTier, null);
+    const vip = accounts.vipInfo(dummy);
+    assert.equal(vip.isVip, true);
+    assert.equal(vip.isTrial, true);
+    assert.equal(vip.isExpired, false);
+    assert.equal(vip.daysRemaining, 30);
+
+    // Clean up
     const list = accounts.users();
     for (let i = list.length - 1; i >= 0; i--) {
       if (list[i].email && list[i].email.endsWith('@example.com')) {
