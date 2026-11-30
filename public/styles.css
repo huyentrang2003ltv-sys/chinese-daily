@@ -1092,3 +1092,59 @@ section[aria-busy="true"]::after {
 .arena-screen-shake {
   animation: arenaScreenShake 0.35s ease-in-out;
 }
+
+/* ==================== FULL-SCREEN STUDY STUDIO SMART READING TOGGLES ==================== */
+#hsk30LessonDetailModal.hide-study-pinyin .study-pinyin-item {
+  display: none !important;
+}
+
+#hsk30LessonDetailModal.hide-study-meaning .study-meaning-item {
+  display: none !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(180, 83, 9, 0.2);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 83, 9, 0.4);
+}
+
+#hsk30LessonDetailModal {
+  z-index: 120 !important;
+}
+
+/* Study Studio Split-View Responsive Rules */
+@media (min-width: 1024px) {
+  #hsk30StudyInspector {
+    display: flex !important;
+    width: 380px !important;
+    min-width: 380px !important;
+  }
+  #hsk30MobileInspectorDrawer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  #hsk30StudyInspector {
+    display: none !important;
+  }
+  #hsk30MobileInspectorDrawer {
+    display: block !important;
+  }
+  #hsk30MobileInspectorDrawer.drawer-open {
+    transform: translateY(0%) !important;
+  }
+  #hsk30MobileInspectorDrawer:not(.drawer-open) {
+    transform: translateY(105%) !important;
+    pointer-events: none;
+  }
+}

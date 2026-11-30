@@ -6488,6 +6488,301 @@ function renderHsk30StandardCourseCards(container) {
 let currentViewingHsk30Lesson = null;
 let currentHsk30LessonTab = 'dialogues';
 let hsk30LessonQuizState = {};
+let currentInspectedWord = null;
+let studyPinyinVisible = true;
+let studyMeaningVisible = true;
+let currentStudyWriter = null;
+let isStudyWritingQuizActive = false;
+
+// Smart Reading Toggles
+function toggleStudyPinyin() {
+  studyPinyinVisible = !studyPinyinVisible;
+  const label = document.getElementById('toggleStudyPinyinLabel');
+  if (label) label.textContent = studyPinyinVisible ? 'Pinyin' : 'Pinyin (Ẩn)';
+  const btn = document.getElementById('btnToggleStudyPinyin');
+  if (btn) {
+    btn.classList.toggle('opacity-50', !studyPinyinVisible);
+    btn.classList.toggle('line-through', !studyPinyinVisible);
+  }
+  const modal = document.getElementById('hsk30LessonDetailModal');
+  if (modal) modal.classList.toggle('hide-study-pinyin', !studyPinyinVisible);
+  if (typeof showToast === 'function') {
+    showToast(studyPinyinVisible ? 'Đã bật hiển thị Pinyin' : 'Đã ẩn Pinyin để tự luyện nhớ mặt chữ Hán', 'info');
+  }
+}
+
+function toggleStudyMeaning() {
+  studyMeaningVisible = !studyMeaningVisible;
+  const label = document.getElementById('toggleStudyMeaningLabel');
+  if (label) label.textContent = studyMeaningVisible ? 'Dịch' : 'Dịch (Ẩn)';
+  const btn = document.getElementById('btnToggleStudyMeaning');
+  if (btn) {
+    btn.classList.toggle('opacity-50', !studyMeaningVisible);
+    btn.classList.toggle('line-through', !studyMeaningVisible);
+  }
+  const modal = document.getElementById('hsk30LessonDetailModal');
+  if (modal) modal.classList.toggle('hide-study-meaning', !studyMeaningVisible);
+  if (typeof showToast === 'function') {
+    showToast(studyMeaningVisible ? 'Đã bật hiển thị Dịch nghĩa' : 'Đã ẩn Dịch nghĩa để tự phản xạ nghĩa', 'info');
+  }
+}
+
+function updateStudyProgressBar() {
+  if (!currentViewingHsk30Lesson) return;
+  const quiz = currentViewingHsk30Lesson.practice || [];
+  const totalQ = quiz.length || 1;
+  let answeredQ = 0;
+  let correctQ = 0;
+  quiz.forEach((q, idx) => {
+    if (hsk30LessonQuizState[idx] !== undefined) {
+      answeredQ++;
+      if (hsk30LessonQuizState[idx] === q.answer) correctQ++;
+    }
+  });
+
+  let percent = 25;
+  if (answeredQ > 0) percent += Math.round((answeredQ / totalQ) * 50);
+  if (correctQ === totalQ && totalQ > 0) percent = 100;
+
+  const bar = document.getElementById('hsk30StudyProgressBar');
+  const txt = document.getElementById('hsk30StudyProgressPercent');
+  if (bar) bar.style.width = `${percent}%`;
+  if (txt) txt.textContent = `${percent}%`;
+}
+
+function getStudyHanViet(charOrWord) {
+  if (!charOrWord) return '';
+  if (typeof dictionaryData !== 'undefined' && Array.isArray(dictionaryData)) {
+    const match = dictionaryData.find(d => d.title === charOrWord || (d.hanzi && d.hanzi === charOrWord));
+    if (match && match.hanviet) return match.hanviet.toUpperCase();
+  }
+  if (typeof etymologyData !== 'undefined' && Array.isArray(etymologyData)) {
+    const match = etymologyData.find(e => e.char === charOrWord || e.title === charOrWord);
+    if (match && match.hanviet) return match.hanviet.toUpperCase();
+  }
+  return '';
+}
+
+function initStudyHanziWriter(char, containerId = 'studyHanziWriterCanvas') {
+  const target = document.getElementById(containerId);
+  if (!target) return;
+  target.innerHTML = '';
+  isStudyWritingQuizActive = false;
+
+  if (typeof HanziWriter === 'undefined') {
+    target.innerHTML = `<span class="font-hanzi text-7xl font-black text-[#8B1E1E] flex items-center justify-center h-full">${escapeHtml(char)}</span>`;
+    return;
+  }
+
+  try {
+    currentStudyWriter = HanziWriter.create(containerId, char, {
+      width: 140,
+      height: 140,
+      padding: 8,
+      showOutline: true,
+      strokeAnimationSpeed: 1.2,
+      delayBetweenStrokes: 160,
+      strokeColor: '#8B1E1E',
+      highlightColor: '#d97706',
+      outlineColor: '#e2e8f0',
+      drawingColor: '#059669',
+      drawingWidth: 6,
+      showHintAfterMisses: 2
+    });
+
+    setTimeout(() => {
+      if (currentStudyWriter && !isStudyWritingQuizActive) {
+        currentStudyWriter.animateCharacter();
+      }
+    }, 200);
+  } catch (e) {
+    console.warn('HanziWriter study init error:', e);
+    target.innerHTML = `<span class="font-hanzi text-7xl font-black text-[#8B1E1E] flex items-center justify-center h-full">${escapeHtml(char)}</span>`;
+  }
+}
+
+function playCurrentWriterAnimation() {
+  if (currentStudyWriter) {
+    isStudyWritingQuizActive = false;
+    currentStudyWriter.animateCharacter();
+  }
+}
+
+function startCurrentWriterQuiz() {
+  if (currentStudyWriter) {
+    isStudyWritingQuizActive = true;
+    if (typeof showToast === 'function') {
+      showToast('✍️ Hãy dùng chuột hoặc ngón tay để vẽ từng nét theo mẫu!', 'info');
+    }
+    currentStudyWriter.quiz({
+      onComplete: function() {
+        if (typeof showToast === 'function') {
+          showToast('🎉 Tuyệt vời! Bạn đã viết đúng toàn bộ các nét!', 'success');
+        }
+      }
+    });
+  }
+}
+
+function inspectHsk30Word(hanzi) {
+  if (!currentViewingHsk30Lesson) return;
+  const vocab = currentViewingHsk30Lesson.vocabulary || [];
+  const found = vocab.find(v => v.hanzi === hanzi) || { hanzi, pinyin: '', vi: '' };
+  currentInspectedWord = found;
+
+  // Highlight card in left column
+  if (typeof document !== 'undefined') {
+    const cards = document.querySelectorAll('.hsk30-vocab-card');
+    cards.forEach(card => {
+      const match = card.getAttribute('data-hanzi') === hanzi;
+      card.classList.toggle('ring-2', match);
+      card.classList.toggle('ring-amber-500', match);
+      card.classList.toggle('bg-amber-50/70', match);
+      card.classList.toggle('dark:bg-amber-950/30', match);
+    });
+  }
+
+  renderHsk30StudyInspector(found);
+
+  // If on mobile (screen < 1024), slide up bottom sheet
+  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    const drawer = document.getElementById('hsk30MobileInspectorDrawer');
+    if (drawer) drawer.classList.add('drawer-open');
+  }
+}
+
+function closeHsk30MobileInspector() {
+  const drawer = document.getElementById('hsk30MobileInspectorDrawer');
+  if (drawer) drawer.classList.remove('drawer-open');
+}
+
+function renderHsk30StudyInspector(word) {
+  const inspector = document.getElementById('hsk30StudyInspector');
+  const mobileContent = document.getElementById('hsk30MobileInspectorContent');
+  if (!word) return;
+
+  const chars = Array.from(word.hanzi || '');
+  const activeChar = chars[0] || '';
+  const hanviet = getStudyHanViet(activeChar) || getStudyHanViet(word.hanzi);
+  const isSaved = typeof isWordSaved === 'function' ? isWordSaved(word.hanzi) : false;
+
+  const charPillsHtml = chars.length > 1 ? `
+    <div class="flex items-center gap-1.5 pb-2 flex-wrap">
+      <span class="text-xs font-semibold text-stone-500">Tập viết từng chữ:</span>
+      ${chars.map((c, i) => `
+        <button onclick="initStudyHanziWriter(${jsArg(c)}, 'studyHanziWriterCanvas')" class="w-7 h-7 rounded-lg text-xs font-hanzi font-bold bg-amber-100 hover:bg-amber-200 text-stone-800 dark:bg-stone-800 dark:text-stone-200 border border-amber-300 dark:border-stone-700 cursor-pointer">
+          ${escapeHtml(c)}
+        </button>
+      `).join('')}
+    </div>
+  ` : '';
+
+  const html = `
+    <!-- Card 1: Hanzi Writer Canvas & Controls -->
+    <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-amber-200/90 dark:border-stone-800 shadow-xs space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-black uppercase tracking-wider text-[#8B1E1E] dark:text-amber-400 flex items-center gap-1.5">
+          <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+          <span>Bút Thuận Viết Chữ</span>
+        </span>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-stone-800 text-amber-900 dark:text-amber-300">
+          Quy tắc chuẩn
+        </span>
+      </div>
+
+      ${charPillsHtml}
+
+      <!-- Canvas container with Tianzige / Mizige grid background -->
+      <div class="flex justify-center py-1">
+        <div class="relative w-[140px] h-[140px] rounded-2xl border-2 border-dashed border-amber-300 dark:border-stone-700 bg-amber-50/40 dark:bg-stone-800/40 flex items-center justify-center overflow-hidden shadow-inner">
+          <!-- Cross lines -->
+          <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="w-full border-t border-amber-200/60 dark:border-stone-700/60"></div>
+          </div>
+          <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div class="h-full border-l border-amber-200/60 dark:border-stone-700/60"></div>
+          </div>
+          <div id="studyHanziWriterCanvas" class="relative z-10 w-[140px] h-[140px]"></div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="playCurrentWriterAnimation()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs">
+          <i data-lucide="play" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Xem nét viết</span>
+        </button>
+        <button onclick="startCurrentWriterQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#8B1E1E] hover:bg-rose-900 text-white flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-2xs">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+          <span>Tự tập viết</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2: Linguistic Breakdown -->
+    <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-amber-200/90 dark:border-stone-800 shadow-xs space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="font-hanzi font-black text-2xl text-stone-900 dark:text-stone-100">${escapeHtml(word.hanzi)}</span>
+            <span class="text-xs text-stone-500 dark:text-stone-400 italic">${escapeHtml(word.pinyin || '')}</span>
+          </div>
+          ${hanviet ? `<p class="text-xs font-bold text-amber-800 dark:text-amber-400 mt-0.5">Hán Việt: [${escapeHtml(hanviet)}]</p>` : ''}
+          <p class="text-xs font-semibold text-stone-800 dark:text-stone-200 mt-1">${escapeHtml(word.vi || '')}</p>
+          ${word.pos ? `<span class="inline-block px-1.5 py-0.2 rounded text-[10px] bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-mono mt-1">${escapeHtml(word.pos)}</span>` : ''}
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="playChineseTTS(${jsArg(word.hanzi)})" class="p-2 rounded-xl bg-amber-100/70 hover:bg-amber-200 dark:bg-stone-800 text-amber-900 dark:text-amber-300 transition-colors cursor-pointer" title="Phát âm từ">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button onclick="handleToggleHsk30Vocab(${jsArg(word.hanzi)}, ${jsArg(word.pinyin || '')}, ${jsArg(word.vi || '')}, ${currentViewingHsk30Lesson?.hskLevel || 1})" class="p-2 rounded-xl ${isSaved ? 'bg-amber-100 text-amber-700' : 'bg-stone-100 dark:bg-stone-800 text-stone-400 hover:text-stone-600'} transition-colors cursor-pointer" title="${isSaved ? 'Đã lưu' : 'Lưu vào sổ tay'}">
+            <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      ${word.exampleZh ? `
+        <div class="p-3 rounded-xl bg-amber-50/50 dark:bg-stone-800/50 border border-amber-200/50 dark:border-stone-700/60 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-stone-500 uppercase">Câu Ví Dụ Thực Tế:</span>
+            <button onclick="playChineseTTS(${jsArg(word.exampleZh)})" class="text-stone-400 hover:text-stone-600 cursor-pointer">
+              <i data-lucide="volume-2" class="w-3 h-3"></i>
+            </button>
+          </div>
+          <p class="font-hanzi font-bold text-stone-800 dark:text-stone-200">${escapeHtml(word.exampleZh)}</p>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400 italic">${escapeHtml(word.examplePinyin || '')}</p>
+          <p class="text-[11px] text-stone-600 dark:text-stone-300">${escapeHtml(word.exampleVi || '')}</p>
+        </div>
+      ` : ''}
+    </div>
+
+    <!-- Card 3: Quick Lesson Guide Tips -->
+    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-rose-500/5 to-amber-500/10 border border-amber-200/80 dark:border-stone-800 text-xs space-y-2">
+      <div class="flex items-center gap-2 font-bold text-[#8B1E1E] dark:text-amber-300">
+        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+        <span>Mẹo Học Hiệu Quả:</span>
+      </div>
+      <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-[11px]">
+        Bấm nút <b>[Pinyin]</b> hoặc <b>[Dịch]</b> ở góc trên cùng để ẩn đi và tự kiểm tra khả năng nhận diện mặt chữ Hán.
+      </p>
+    </div>
+  `;
+
+  if (inspector) {
+    inspector.innerHTML = html;
+    if (typeof refreshIcons === 'function') refreshIcons(inspector);
+  }
+  if (mobileContent) {
+    mobileContent.innerHTML = html.replace(/studyHanziWriterCanvas/g, 'studyHanziWriterCanvasMobile');
+    if (typeof refreshIcons === 'function') refreshIcons(mobileContent);
+  }
+
+  // Initialize writer for the active character
+  initStudyHanziWriter(activeChar, 'studyHanziWriterCanvas');
+  if (mobileContent) {
+    initStudyHanziWriter(activeChar, 'studyHanziWriterCanvasMobile');
+  }
+}
 
 async function openHsk30LessonModal(level, lessonNumber, initialTab = 'vocabulary') {
   if (!hsk30RoadmapData && typeof loadData === 'function') {
@@ -6528,18 +6823,30 @@ async function openHsk30LessonModal(level, lessonNumber, initialTab = 'vocabular
   }
 
   updateHsk30LessonModalFooter();
-  switchHsk30LessonTab(currentHsk30LessonTab || 'vocabulary');
+  updateStudyProgressBar();
+  renderHsk30LessonDetailContent();
 
-  const container = document.getElementById('hsk30LessonModalBody');
-  if (container) container.scrollTop = 0;
+  // Set default inspected word to 1st vocab
+  if (lesson.vocabulary && lesson.vocabulary.length > 0) {
+    currentInspectedWord = lesson.vocabulary[0];
+    renderHsk30StudyInspector(currentInspectedWord);
+  }
 
   modal.classList.remove('hidden');
-  refreshIcons(modal);
+  if (typeof refreshIcons === 'function') refreshIcons(modal);
+
+  // Jump to requested section if not vocabulary
+  if (initialTab && initialTab !== 'vocabulary') {
+    switchHsk30LessonTab(initialTab);
+  } else {
+    switchHsk30LessonTab('vocabulary');
+  }
 }
 
 function closeHsk30LessonModal() {
   const modal = document.getElementById('hsk30LessonDetailModal');
   if (modal) modal.classList.add('hidden');
+  closeHsk30MobileInspector();
 }
 
 function updateHsk30LessonModalFooter() {
@@ -6582,21 +6889,26 @@ function navigateHsk30Lesson(direction) {
 
 function switchHsk30LessonTab(tabName) {
   currentHsk30LessonTab = tabName;
-  const tabs = ['dialogues', 'vocabulary', 'grammar', 'culture', 'practice'];
+  const tabs = ['vocabulary', 'grammar', 'dialogues', 'culture', 'practice'];
   tabs.forEach(t => {
     const btn = document.getElementById(`hsk30TabBtn-${t}`);
     if (!btn) return;
     if (t === tabName) {
-      btn.className = 'h-full px-4 text-xs font-bold border-b-2 border-[#8B1E1E] dark:border-amber-400 text-[#8B1E1E] dark:text-amber-400 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer';
+      btn.className = 'h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-[#8B1E1E] to-[#A52A2A] text-white shadow-2xs border border-transparent';
     } else {
-      btn.className = 'h-full px-4 text-xs font-bold border-b-2 border-transparent text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer';
+      btn.className = 'h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white hover:bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700 border border-stone-200 dark:border-stone-700';
     }
   });
 
-  const container = document.getElementById('hsk30LessonModalBody');
-  if (container) container.scrollTop = 0;
+  // Smooth in-page scroll to target section if element exists
+  if (typeof document !== 'undefined') {
+    const targetSection = document.getElementById(`section-${tabName}`);
+    if (targetSection && typeof targetSection.scrollIntoView === 'function') {
+      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
-  renderHsk30LessonDetailContent();
+  updateStudyProgressBar();
 }
 
 function renderHsk30LessonDetailContent() {
@@ -6606,378 +6918,369 @@ function renderHsk30LessonDetailContent() {
   const isL1B1 = Number(l.hskLevel) === 1 && Number(l.lessonNumber) === 1;
   const nextL = getNextHsk30Lesson(l.hskLevel, l.lessonNumber);
 
-  // Friendly bridge for beginner on HSK 1 Lesson 1
+  const vocab = l.vocabulary || [];
+  const grammar = l.grammarPoints || [];
+  const dialogues = l.dialogues || [];
+  const tips = l.cultureAndTips || {};
+  const quiz = l.practice || [];
+
+  // Beginner Tip for HSK 1 Lesson 1
   const beginnerPinyinTip = isL1B1 ? `
-    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-stone-900 dark:to-stone-800 border border-amber-300/80 dark:border-amber-700/60 shadow-2xs flex items-center justify-between gap-3 text-xs mb-3">
-      <div class="flex items-center gap-2.5">
-        <span class="text-lg">🌱</span>
+    <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-stone-900 dark:to-stone-800 border border-amber-300/80 dark:border-amber-700/60 shadow-2xs flex items-center justify-between gap-3 text-xs mb-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🌱</span>
         <div>
-          <p class="font-bold text-amber-950 dark:text-amber-200">Bạn là người mới bắt đầu từ con số 0?</p>
-          <p class="text-[11px] text-stone-600 dark:text-stone-400">Nên khởi động bằng 4 thanh điệu Pinyin để phát âm chuẩn các từ vựng này.</p>
+          <p class="font-bold text-amber-950 dark:text-amber-200 text-sm">Bạn là người mới bắt đầu từ con số 0?</p>
+          <p class="text-xs text-stone-600 dark:text-stone-400 mt-0.5">Nên khởi động bằng bảng 4 thanh điệu Pinyin để phát âm chuẩn các từ vựng này.</p>
         </div>
       </div>
-      <button onclick="closeHsk30LessonModal(); switchTab('pinyin');" class="px-3 py-1.5 rounded-xl bg-[#8B1E1E] text-white font-bold text-xs hover:bg-rose-800 transition-colors shadow-2xs cursor-pointer whitespace-nowrap">
+      <button onclick="closeHsk30LessonModal(); switchTab('pinyin');" class="px-3.5 py-2 rounded-xl bg-[#8B1E1E] text-white font-bold text-xs hover:bg-rose-800 transition-colors shadow-2xs cursor-pointer whitespace-nowrap">
         Bảng Pinyin (2 Phút) →
       </button>
     </div>
   ` : '';
 
-  if (currentHsk30LessonTab === 'vocabulary') {
-    const vocab = l.vocabulary || [];
-    container.innerHTML = `
-      <div class="space-y-4">
-        ${beginnerPinyinTip}
-        <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-stone-800">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase tracking-wider">BƯỚC 1 / 5</span>
-              <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
-                <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
-                <span>Từ Vựng Trọng Tâm (${vocab.length} từ)</span>
-              </h4>
-            </div>
-            <p class="text-xs text-stone-500 mt-0.5">Nạp vốn từ vựng kèm phát âm chuẩn, từ loại và ví dụ câu thực tế</p>
-          </div>
-          <button onclick="saveAllHsk30LessonVocab()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-200 flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer">
-            <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
-            <span>Lưu Toàn Bộ Vào Sổ</span>
-          </button>
-        </div>
+  // Calculate Quiz Status
+  const totalQ = quiz.length;
+  let answeredCount = 0;
+  let correctCount = 0;
+  quiz.forEach((q, idx) => {
+    if (hsk30LessonQuizState[idx] !== undefined) {
+      answeredCount++;
+      if (hsk30LessonQuizState[idx] === q.answer) correctCount++;
+    }
+  });
+  const isAllAnswered = answeredCount === totalQ && totalQ > 0;
+  const isAllCorrect = isAllAnswered && correctCount === totalQ;
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${vocab.map(v => {
-            const saved = typeof isWordSaved === 'function' ? isWordSaved(v.hanzi) : false;
-            return `
-              <div class="p-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xs space-y-2 flex flex-col justify-between hover:border-amber-300 transition-colors">
-                <div>
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <span class="font-hanzi font-black text-xl text-stone-900 dark:text-stone-100">${escapeHtml(v.hanzi)}</span>
-                      <span class="text-xs text-stone-500 dark:text-stone-400 italic ml-2">${escapeHtml(v.pinyin || '')}</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                      <button onclick="playChineseTTS(${jsArg(v.hanzi)})" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 transition-colors cursor-pointer" title="Nghe từ">
-                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                      </button>
-                      <button onclick="handleToggleHsk30Vocab(${jsArg(v.hanzi)}, ${jsArg(v.pinyin || '')}, ${jsArg(v.vi || '')}, ${l.hskLevel || 1})" class="p-1.5 rounded-lg ${saved ? 'text-amber-600 bg-amber-50 dark:bg-stone-800' : 'text-stone-400 hover:text-stone-600'} transition-colors cursor-pointer" title="${saved ? 'Bỏ lưu' : 'Lưu vào sổ tay'}">
-                        <i data-lucide="${saved ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <p class="text-xs font-semibold text-stone-800 dark:text-stone-200 mt-1">${escapeHtml(v.vi || '')}</p>
-                  ${v.pos ? `<span class="inline-block px-1.5 py-0.2 rounded text-[10px] bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-mono mt-1">${escapeHtml(v.pos)}</span>` : ''}
-                </div>
-
-                ${v.exampleZh ? `
-                  <div class="p-2 rounded-xl bg-amber-50/50 dark:bg-stone-800/50 border border-amber-200/50 dark:border-stone-700/60 text-xs space-y-0.5 mt-2">
-                    <p class="font-hanzi font-bold text-stone-800 dark:text-stone-200">${escapeHtml(v.exampleZh)}</p>
-                    <p class="text-[11px] text-stone-500 dark:text-stone-400 italic">${escapeHtml(v.examplePinyin || '')}</p>
-                    <p class="text-[11px] text-stone-600 dark:text-stone-300">${escapeHtml(v.exampleVi || '')}</p>
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Step Next Bar -->
-        <div class="pt-4 mt-6 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between">
-          <span class="text-xs text-stone-500">Đã nắm từ mới? Tiếp tục học ngữ pháp</span>
-          <button onclick="switchHsk30LessonTab('grammar')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-700 to-indigo-700 hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer group">
-            <span>Bước 2: Học Ngữ Pháp</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-          </button>
-        </div>
-      </div>
-    `;
-  } else if (currentHsk30LessonTab === 'grammar') {
-    const grammar = l.grammarPoints || [];
-    container.innerHTML = `
-      <div class="space-y-4">
-        <div class="pb-2 border-b border-stone-200 dark:border-stone-800">
+  container.innerHTML = `
+    <!-- SECTION 1: VOCABULARY -->
+    <section id="section-vocabulary" class="space-y-4 pt-2">
+      ${beginnerPinyinTip}
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200 dark:border-stone-800">
+        <div>
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 uppercase tracking-wider">BƯỚC 2 / 5</span>
-            <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
-              <i data-lucide="compass" class="w-4 h-4 text-purple-600"></i>
-              <span>Trọng Điểm Ngữ Pháp Cốt Lõi (${grammar.length} điểm)</span>
-            </h4>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase tracking-wider">BƯỚC 1 / 5</span>
+            <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-emerald-600"></i>
+              <span>Từ Vựng Trọng Tâm (${vocab.length} từ)</span>
+            </h3>
           </div>
-          <p class="text-xs text-stone-500 mt-0.5">Phân tích công thức, quy tắc ứng dụng và ví dụ song ngữ chuẩn Hanban</p>
+          <p class="text-xs text-stone-500 mt-0.5">Nạp vốn từ vựng kèm phát âm chuẩn, từ loại và ví dụ câu thực tế (Bấm vào từ để xem chiết tự & tập viết)</p>
         </div>
-
-        <div class="space-y-4">
-          ${grammar.map(g => `
-            <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-purple-200/80 dark:border-stone-800 shadow-2xs space-y-3">
-              <h5 class="text-sm font-bold text-purple-950 dark:text-purple-300 font-serif-luxury">${escapeHtml(g.title)}</h5>
-              <div class="p-3 rounded-xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40 text-xs font-mono font-semibold text-purple-900 dark:text-purple-300">
-                📌 Công thức: ${escapeHtml(g.formula)}
-              </div>
-              <div class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
-                ${escapeHtml(g.explanation)}
-              </div>
-              ${g.examples && g.examples.length ? `
-                <div class="space-y-2 pt-1 border-t border-purple-100/60 dark:border-stone-800">
-                  <span class="text-2xs font-bold uppercase tracking-wider text-purple-800 dark:text-purple-400">Ví Dụ Thực Tế:</span>
-                  ${g.examples.map(ex => `
-                    <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700 flex items-start justify-between gap-2 text-xs">
-                      <div class="space-y-0.5">
-                        <p class="font-hanzi font-bold text-stone-900 dark:text-stone-100">${escapeHtml(ex.zh)}</p>
-                        <p class="text-stone-500 text-[11px] italic">${escapeHtml(ex.pinyin || '')}</p>
-                        <p class="text-stone-700 dark:text-stone-300 font-medium text-[11px]">${escapeHtml(ex.vi)}</p>
-                      </div>
-                      <button onclick="playChineseTTS(${jsArg(ex.zh)})" class="p-1 rounded text-stone-400 hover:text-stone-700 cursor-pointer shrink-0">
-                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                      </button>
-                    </div>
-                  `).join('')}
-                </div>
-              ` : ''}
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- Step Next Bar -->
-        <div class="pt-4 mt-6 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between">
-          <button onclick="switchHsk30LessonTab('vocabulary')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
-            ← Quay lại Từ Vựng
-          </button>
-          <button onclick="switchHsk30LessonTab('dialogues')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#8B1E1E] to-[#A52A2A] hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer group">
-            <span>Bước 3: Luyện Hội Thoại</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-          </button>
-        </div>
+        <button onclick="saveAllHsk30LessonVocab()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-200 flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer">
+          <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+          <span>Lưu Toàn Bộ</span>
+        </button>
       </div>
-    `;
-  } else if (currentHsk30LessonTab === 'dialogues') {
-    const dialogues = l.dialogues || [];
-    container.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-stone-800">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 uppercase tracking-wider">BƯỚC 3 / 5</span>
-              <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
-                <i data-lucide="message-square" class="w-4 h-4 text-amber-600"></i>
-                <span>Văn Bản Hội Thoại Chuẩn HSK 3.0</span>
-              </h4>
-            </div>
-            <p class="text-xs text-stone-500 mt-0.5">Đối thoại ngữ cảnh sinh động chuẩn mực phát âm Bắc Kinh</p>
-          </div>
-          <button onclick="playHsk30AllDialogues()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer">
-            <i data-lucide="headphones" class="w-3.5 h-3.5 text-amber-600"></i>
-            <span>Nghe Toàn Bài</span>
-          </button>
-        </div>
 
-        <div class="space-y-3">
-          ${dialogues.map((d, idx) => `
-            <div class="p-3.5 rounded-2xl ${idx % 2 === 0 ? 'bg-amber-50/60 dark:bg-stone-900/60 border border-amber-200/60 dark:border-stone-800' : 'bg-stone-50/90 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700'} flex items-start gap-3">
-              <div class="w-8 h-8 rounded-full ${idx % 2 === 0 ? 'bg-amber-600 text-white' : 'bg-stone-600 text-white'} flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                ${escapeHtml((d.speaker || 'A').slice(0, 1))}
-              </div>
-              <div class="flex-1 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-stone-600 dark:text-stone-400">${escapeHtml(d.speaker)}</span>
-                  <button onclick="playChineseTTS(${jsArg(d.hanzi)})" class="p-1 rounded-lg hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer" title="Phát âm câu này">
-                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-                <p class="font-hanzi font-bold text-base text-stone-900 dark:text-stone-100 leading-relaxed">${escapeHtml(d.hanzi)}</p>
-                ${d.pinyin ? `<p class="text-xs text-stone-500 dark:text-stone-400 italic">${escapeHtml(d.pinyin)}</p>` : ''}
-                <p class="text-xs text-stone-700 dark:text-stone-300 font-medium">${escapeHtml(d.vi)}</p>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- Step Next Bar -->
-        <div class="pt-4 mt-6 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between">
-          <button onclick="switchHsk30LessonTab('grammar')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
-            ← Quay lại Ngữ Pháp
-          </button>
-          <div class="flex items-center gap-2">
-            <button onclick="switchHsk30LessonTab('culture')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-stone-800 dark:text-amber-300 transition-all cursor-pointer">
-              Mẹo Văn Hóa →
-            </button>
-            <button onclick="switchHsk30LessonTab('practice')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-700 to-amber-700 hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer group">
-              <span>Làm Bài Tập Vượt Ải (+20 EXP)</span>
-              <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
-  } else if (currentHsk30LessonTab === 'culture') {
-    const tips = l.cultureAndTips || {};
-    container.innerHTML = `
-      <div class="space-y-4">
-        <div class="pb-2 border-b border-stone-200 dark:border-stone-800">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 uppercase tracking-wider">BƯỚC 4 / 5</span>
-            <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
-              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
-              <span>Văn Hóa Đời Sống & Chiến Thuật Thi HSK 3.0</span>
-            </h4>
-          </div>
-          <p class="text-xs text-stone-500 mt-0.5">Bí kíp thực chiến từ giáo viên bản xứ và chuyên gia khảo thí</p>
-        </div>
-
-        <div class="space-y-3">
-          <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-[#1f2420] border border-amber-200 dark:border-amber-900/50 space-y-1.5">
-            <div class="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-xs">
-              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
-              <span>Văn Hóa Giao Tiếp & Đời Sống Trung Hoa</span>
-            </div>
-            <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
-              ${escapeHtml(tips.culture || l.tip || 'HSK 3.0 chú trọng giao tiếp thực chiến và hòa nhập văn hóa bản xứ.')}
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-[#1a2333] border border-blue-200 dark:border-blue-900/50 space-y-1.5">
-            <div class="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-bold text-xs">
-              <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
-              <span>Bí Quyết Tránh Bẫy Trong Đề Thi Chuẩn</span>
-            </div>
-            <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
-              ${escapeHtml(tips.examTip || 'Lưu ý trật tự từ và trợ từ ngữ khí trong các câu hỏi giao tiếp.')}
-            </p>
-          </div>
-        </div>
-
-        <!-- Step Next Bar -->
-        <div class="pt-4 mt-6 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between">
-          <button onclick="switchHsk30LessonTab('dialogues')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
-            ← Quay lại Hội Thoại
-          </button>
-          <button onclick="switchHsk30LessonTab('practice')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-600 to-amber-700 hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer group">
-            <span>Bước 5: Làm Bài Tập Vượt Ải (+20 EXP)</span>
-            <i data-lucide="sparkles" class="w-4 h-4 text-amber-200"></i>
-          </button>
-        </div>
-      </div>
-    `;
-  } else if (currentHsk30LessonTab === 'practice') {
-    const quiz = l.practice || [];
-    const totalQ = quiz.length;
-    let answeredCount = 0;
-    let correctCount = 0;
-
-    quiz.forEach((q, idx) => {
-      if (hsk30LessonQuizState[idx] !== undefined) {
-        answeredCount++;
-        if (hsk30LessonQuizState[idx] === q.answer) correctCount++;
-      }
-    });
-
-    const isAllAnswered = answeredCount === totalQ && totalQ > 0;
-    const isAllCorrect = isAllAnswered && correctCount === totalQ;
-
-    container.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-stone-800">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 uppercase tracking-wider">BƯỚC 5 / 5 (VƯỢT ẢI)</span>
-              <h4 class="text-sm font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
-                <i data-lucide="pencil" class="w-4 h-4 text-rose-600"></i>
-                <span>Luyện Tập Củng Cố Kiến Thức (${totalQ} câu hỏi)</span>
-              </h4>
-            </div>
-            <p class="text-xs text-stone-500 mt-0.5">Trả lời đúng toàn bộ nhận ngay +20 EXP và tự động mở khóa bài kế tiếp</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isAllCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300'}">
-            Đúng ${correctCount}/${totalQ} câu
-          </span>
-        </div>
-
-        ${isAllCorrect ? `
-          <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg space-y-3 animate-scale-up">
-            <div class="flex items-center justify-between flex-wrap gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center font-bold text-2xl shadow-inner">🎉</div>
-                <div>
-                  <h5 class="text-base font-black">XUẤT SẮC! BẠN ĐÃ HOÀN THÀNH BÀI ${l.lessonNumber}!</h5>
-                  <p class="text-xs opacity-90">+20 EXP đã được cộng và tiến độ bài học đã lưu vào Lộ trình.</p>
-                </div>
-              </div>
-              <span class="px-3 py-1 rounded-full text-xs font-black bg-white text-emerald-800 shadow-xs">
-                ĐẠT CHUẨN 100%
-              </span>
-            </div>
-            <div class="pt-2 flex items-center justify-end gap-2.5">
-              <button onclick="closeHsk30LessonModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer">
-                Đóng
-              </button>
-              ${nextL ? `
-                <button onclick="navigateHsk30Lesson('next')" class="px-5 py-2.5 rounded-xl text-xs font-black bg-white hover:bg-amber-50 text-emerald-900 shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer">
-                  <span>HOÀN THÀNH & SANG BÀI KẾ TIẾP (BÀI ${nextL.lessonNumber}: ${nextL.titleZh})</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        ` : ''}
-
-        <div class="space-y-4">
-          ${quiz.map((q, idx) => {
-            const userPick = hsk30LessonQuizState[idx];
-            const isAnswered = userPick !== undefined;
-            return `
-              <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        ${vocab.map(v => {
+          const saved = typeof isWordSaved === 'function' ? isWordSaved(v.hanzi) : false;
+          const isInspected = currentInspectedWord && currentInspectedWord.hanzi === v.hanzi;
+          return `
+            <div 
+              onclick="inspectHsk30Word(${jsArg(v.hanzi)})" 
+              data-hanzi="${escapeHtml(v.hanzi)}"
+              class="hsk30-vocab-card p-4 rounded-2xl bg-white dark:bg-stone-900 border ${isInspected ? 'ring-2 ring-amber-500 bg-amber-50/70 border-amber-500 dark:bg-amber-950/30' : 'border-stone-200 dark:border-stone-800'} shadow-2xs space-y-2 flex flex-col justify-between hover:border-amber-400 hover:shadow-xs transition-all cursor-pointer group"
+            >
+              <div>
                 <div class="flex items-start justify-between gap-2">
-                  <h5 class="text-xs font-bold text-stone-800 dark:text-stone-200">
-                    Câu ${idx + 1}: ${escapeHtml(q.question)}
-                  </h5>
-                  <button onclick="playChineseTTS(${jsArg(q.question)})" class="p-1 rounded text-stone-400 hover:text-stone-600 cursor-pointer">
-                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                  </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${(q.options || []).map((opt, optIdx) => {
-                    let optClass = 'bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-amber-400';
-                    if (isAnswered) {
-                      if (optIdx === q.answer) {
-                        optClass = 'bg-emerald-100 dark:bg-emerald-950/80 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
-                      } else if (userPick === optIdx) {
-                        optClass = 'bg-rose-100 dark:bg-rose-950/80 border-rose-500 text-rose-900 dark:text-rose-200 line-through';
-                      } else {
-                        optClass = 'opacity-40 border-stone-200 dark:border-stone-700';
-                      }
-                    }
-
-                    return `
-                      <button 
-                        onclick="checkHsk30LessonQuiz(${idx}, ${optIdx})" 
-                        ${isAnswered ? 'disabled' : ''}
-                        class="p-2.5 rounded-xl border text-xs text-left transition-all flex items-center justify-between cursor-pointer ${optClass}"
-                      >
-                        <span>${escapeHtml(opt)}</span>
-                        ${isAnswered && optIdx === q.answer ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>' : ''}
-                        ${isAnswered && userPick === optIdx && optIdx !== q.answer ? '<i data-lucide="x" class="w-3.5 h-3.5 text-rose-600"></i>' : ''}
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-
-                ${isAnswered ? `
-                  <div class="p-2.5 rounded-xl ${userPick === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-emerald-900 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-rose-900 dark:text-rose-300'} text-xs space-y-1">
-                    <p class="font-bold flex items-center gap-1">
-                      <i data-lucide="${userPick === q.answer ? 'check-circle-2' : 'alert-circle'}" class="w-3.5 h-3.5"></i>
-                      <span>${userPick === q.answer ? 'Chính xác!' : 'Chưa chính xác.'}</span>
-                    </p>
-                    <p class="text-[11px] leading-relaxed opacity-95">${escapeHtml(q.explain || '')}</p>
+                  <div>
+                    <span class="font-hanzi font-black text-2xl text-stone-900 dark:text-stone-100 group-hover:text-[#8B1E1E] dark:group-hover:text-amber-400 transition-colors">${escapeHtml(v.hanzi)}</span>
+                    <span class="study-pinyin-item text-xs text-stone-500 dark:text-stone-400 italic ml-2">${escapeHtml(v.pinyin || '')}</span>
                   </div>
-                ` : ''}
+                  <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                    <button onclick="playChineseTTS(${jsArg(v.hanzi)})" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 transition-colors cursor-pointer" title="Nghe phát âm">
+                      <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="handleToggleHsk30Vocab(${jsArg(v.hanzi)}, ${jsArg(v.pinyin || '')}, ${jsArg(v.vi || '')}, ${l.hskLevel || 1})" class="p-1.5 rounded-lg ${saved ? 'text-amber-600 bg-amber-50 dark:bg-stone-800' : 'text-stone-400 hover:text-stone-600'} transition-colors cursor-pointer" title="${saved ? 'Bỏ lưu' : 'Lưu vào sổ tay'}">
+                      <i data-lucide="${saved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <p class="study-meaning-item text-xs font-semibold text-stone-800 dark:text-stone-200 mt-1">${escapeHtml(v.vi || '')}</p>
+                ${v.pos ? `<span class="inline-block px-1.5 py-0.2 rounded text-[10px] bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-mono mt-1">${escapeHtml(v.pos)}</span>` : ''}
               </div>
-            `;
-          }).join('')}
+
+              ${v.exampleZh ? `
+                <div class="p-2.5 rounded-xl bg-amber-50/50 dark:bg-stone-800/50 border border-amber-200/50 dark:border-stone-700/60 text-xs space-y-0.5 mt-2">
+                  <p class="font-hanzi font-bold text-stone-800 dark:text-stone-200">${escapeHtml(v.exampleZh)}</p>
+                  <p class="study-pinyin-item text-[11px] text-stone-500 dark:text-stone-400 italic">${escapeHtml(v.examplePinyin || '')}</p>
+                  <p class="study-meaning-item text-[11px] text-stone-600 dark:text-stone-300">${escapeHtml(v.exampleVi || '')}</p>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Quick Step Nav -->
+      <div class="pt-4 flex items-center justify-between border-t border-stone-200 dark:border-stone-800">
+        <span class="text-xs text-stone-500">Đã nắm vững từ mới? Tiếp tục học công thức ngữ pháp</span>
+        <button onclick="switchHsk30LessonTab('grammar')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-700 to-indigo-700 hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+          <span>Bước 2: Học Ngữ Pháp →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GRAMMAR -->
+    <section id="section-grammar" class="space-y-4 pt-4 border-t-2 border-stone-100 dark:border-stone-800/80">
+      <div class="pb-3 border-b border-stone-200 dark:border-stone-800">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 uppercase tracking-wider">BƯỚC 2 / 5</span>
+          <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-purple-600"></i>
+            <span>Trọng Điểm Ngữ Pháp Cốt Lõi (${grammar.length} điểm)</span>
+          </h3>
+        </div>
+        <p class="text-xs text-stone-500 mt-0.5">Phân tích công thức, quy tắc ứng dụng và ví dụ song ngữ chuẩn Hanban</p>
+      </div>
+
+      <div class="space-y-4">
+        ${grammar.map(g => `
+          <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-stone-900 border border-purple-200/80 dark:border-stone-800 shadow-2xs space-y-3">
+            <h4 class="text-sm sm:text-base font-bold text-purple-950 dark:text-purple-300 font-serif-luxury">${escapeHtml(g.title)}</h4>
+            <div class="p-3 rounded-xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40 text-xs font-mono font-semibold text-purple-900 dark:text-purple-300">
+              📌 Công thức: ${escapeHtml(g.formula)}
+            </div>
+            <div class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+              ${escapeHtml(g.explanation)}
+            </div>
+            ${g.examples && g.examples.length ? `
+              <div class="space-y-2 pt-2 border-t border-purple-100/60 dark:border-stone-800">
+                <span class="text-2xs font-bold uppercase tracking-wider text-purple-800 dark:text-purple-400">Ví Dụ Thực Tế:</span>
+                ${g.examples.map(ex => `
+                  <div class="p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/60 dark:border-stone-700 flex items-start justify-between gap-2 text-xs">
+                    <div class="space-y-0.5">
+                      <p class="font-hanzi font-bold text-stone-900 dark:text-stone-100">${escapeHtml(ex.zh)}</p>
+                      <p class="study-pinyin-item text-stone-500 text-[11px] italic">${escapeHtml(ex.pinyin || '')}</p>
+                      <p class="study-meaning-item text-stone-700 dark:text-stone-300 font-medium text-[11px]">${escapeHtml(ex.vi)}</p>
+                    </div>
+                    <button onclick="playChineseTTS(${jsArg(ex.zh)})" class="p-1 rounded text-stone-400 hover:text-stone-700 cursor-pointer shrink-0" title="Nghe câu này">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Quick Step Nav -->
+      <div class="pt-4 flex items-center justify-between border-t border-stone-200 dark:border-stone-800">
+        <button onclick="switchHsk30LessonTab('vocabulary')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+          ← Quay lại Từ Vựng
+        </button>
+        <button onclick="switchHsk30LessonTab('dialogues')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#8B1E1E] to-[#A52A2A] hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+          <span>Bước 3: Luyện Bài Khóa →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DIALOGUES -->
+    <section id="section-dialogues" class="space-y-4 pt-4 border-t-2 border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200 dark:border-stone-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 uppercase tracking-wider">BƯỚC 3 / 5</span>
+            <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-amber-600"></i>
+              <span>Văn Bản Hội Thoại Chuẩn HSK 3.0</span>
+            </h3>
+          </div>
+          <p class="text-xs text-stone-500 mt-0.5">Đối thoại ngữ cảnh sinh động chuẩn mực phát âm Bắc Kinh</p>
+        </div>
+        <button onclick="playHsk30AllDialogues()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer">
+          <i data-lucide="headphones" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Nghe Toàn Bài</span>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        ${dialogues.map((d, idx) => `
+          <div class="p-4 rounded-2xl ${idx % 2 === 0 ? 'bg-amber-50/60 dark:bg-stone-900/60 border border-amber-200/60 dark:border-stone-800' : 'bg-stone-50/90 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700'} flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full ${idx % 2 === 0 ? 'bg-amber-600 text-white' : 'bg-stone-600 text-white'} flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+              ${escapeHtml((d.speaker || 'A').slice(0, 1))}
+            </div>
+            <div class="flex-1 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-stone-600 dark:text-stone-400">${escapeHtml(d.speaker)}</span>
+                <button onclick="playChineseTTS(${jsArg(d.hanzi)})" class="p-1 rounded-lg hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer" title="Phát âm câu này">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="font-hanzi font-bold text-lg text-stone-900 dark:text-stone-100 leading-relaxed">${escapeHtml(d.hanzi)}</p>
+              ${d.pinyin ? `<p class="study-pinyin-item text-xs text-stone-500 dark:text-stone-400 italic">${escapeHtml(d.pinyin)}</p>` : ''}
+              <p class="study-meaning-item text-xs text-stone-700 dark:text-stone-300 font-medium">${escapeHtml(d.vi)}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Quick Step Nav -->
+      <div class="pt-4 flex items-center justify-between border-t border-stone-200 dark:border-stone-800">
+        <button onclick="switchHsk30LessonTab('grammar')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+          ← Quay lại Ngữ Pháp
+        </button>
+        <button onclick="switchHsk30LessonTab('culture')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-600 to-amber-700 hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+          <span>Bước 4: Mẹo Văn Hóa & Thi →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CULTURE & TIPS -->
+    <section id="section-culture" class="space-y-4 pt-4 border-t-2 border-stone-100 dark:border-stone-800/80">
+      <div class="pb-3 border-b border-stone-200 dark:border-stone-800">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 uppercase tracking-wider">BƯỚC 4 / 5</span>
+          <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+            <span>Văn Hóa Đời Sống & Chiến Thuật Thi HSK 3.0</span>
+          </h3>
+        </div>
+        <p class="text-xs text-stone-500 mt-0.5">Bí kíp thực chiến từ giáo viên bản xứ và chuyên gia khảo thí</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-[#1f2420] border border-amber-200 dark:border-amber-900/50 space-y-2">
+          <div class="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-xs">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+            <span>Văn Hóa Giao Tiếp & Đời Sống Trung Hoa</span>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+            ${escapeHtml(tips.culture || l.tip || 'HSK 3.0 chú trọng giao tiếp thực chiến và hòa nhập văn hóa bản xứ.')}
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-[#1a2333] border border-blue-200 dark:border-blue-900/50 space-y-2">
+          <div class="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-bold text-xs">
+            <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
+            <span>Bí Quyết Tránh Bẫy Trong Đề Thi Chuẩn</span>
+          </div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+            ${escapeHtml(tips.examTip || 'Lưu ý trật tự từ và trợ từ ngữ khí trong các câu hỏi giao tiếp.')}
+          </p>
         </div>
       </div>
-    `;
-  }
 
-  refreshIcons(container);
+      <!-- Quick Step Nav -->
+      <div class="pt-4 flex items-center justify-between border-t border-stone-200 dark:border-stone-800">
+        <button onclick="switchHsk30LessonTab('dialogues')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+          ← Quay lại Bài Khóa
+        </button>
+        <button onclick="switchHsk30LessonTab('practice')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-700 to-amber-700 hover:opacity-95 text-white flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+          <span>Bước 5: Làm Bài Tập Vượt Ải (+20 EXP) →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRACTICE / VƯỢT ẢI -->
+    <section id="section-practice" class="space-y-4 pt-4 border-t-2 border-stone-100 dark:border-stone-800/80">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200 dark:border-stone-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 uppercase tracking-wider">BƯỚC 5 / 5 (VƯỢT ẢI)</span>
+            <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 flex items-center gap-2">
+              <i data-lucide="pencil" class="w-4 h-4 text-rose-600"></i>
+              <span>Luyện Tập Củng Cố Kiến Thức (${totalQ} câu hỏi)</span>
+            </h3>
+          </div>
+          <p class="text-xs text-stone-500 mt-0.5">Trả lời đúng toàn bộ nhận ngay +20 EXP và tự động mở khóa bài kế tiếp</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold ${isAllCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300'}">
+          Đúng ${correctCount}/${totalQ} câu
+        </span>
+      </div>
+
+      ${isAllCorrect ? `
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white shadow-lg space-y-4 animate-scale-up">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center font-bold text-2xl shadow-inner">🎉</div>
+              <div>
+                <h4 class="text-lg font-black">XUẤT SẮC! BẠN ĐÃ HOÀN THÀNH BÀI ${l.lessonNumber}!</h4>
+                <p class="text-xs opacity-90 mt-0.5">+20 EXP đã được cộng và tiến độ bài học đã lưu vào Lộ trình cá nhân.</p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-black bg-white text-emerald-800 shadow-xs">
+              ĐẠT CHUẨN 100%
+            </span>
+          </div>
+          <div class="pt-2 flex items-center justify-end gap-3 flex-wrap">
+            <button onclick="closeHsk30LessonModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer">
+              Đóng Phòng Học
+            </button>
+            ${nextL ? `
+              <button onclick="navigateHsk30Lesson('next')" class="px-5 py-2.5 rounded-xl text-xs font-black bg-white hover:bg-amber-50 text-emerald-900 shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                <span>HOÀN THÀNH & SANG BÀI KẾ TIẾP (BÀI ${nextL.lessonNumber}: ${nextL.titleZh})</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="space-y-4">
+        ${quiz.map((q, idx) => {
+          const userPick = hsk30LessonQuizState[idx];
+          const isAnswered = userPick !== undefined;
+          return `
+            <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">
+                  Câu ${idx + 1}: ${escapeHtml(q.question)}
+                </h5>
+                <button onclick="playChineseTTS(${jsArg(q.question)})" class="p-1 rounded text-stone-400 hover:text-stone-600 cursor-pointer">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${(q.options || []).map((opt, optIdx) => {
+                  let optClass = 'bg-white dark:bg-stone-800 border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-amber-400';
+                  if (isAnswered) {
+                    if (optIdx === q.answer) {
+                      optClass = 'bg-emerald-100 dark:bg-emerald-950/80 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+                    } else if (userPick === optIdx) {
+                      optClass = 'bg-rose-100 dark:bg-rose-950/80 border-rose-500 text-rose-900 dark:text-rose-200 line-through';
+                    } else {
+                      optClass = 'opacity-40 border-stone-200 dark:border-stone-700';
+                    }
+                  }
+
+                  return `
+                    <button 
+                      onclick="checkHsk30LessonQuiz(${idx}, ${optIdx})" 
+                      ${isAnswered ? 'disabled' : ''}
+                      class="p-3 rounded-xl border text-xs text-left transition-all flex items-center justify-between cursor-pointer ${optClass}"
+                    >
+                      <span>${escapeHtml(opt)}</span>
+                      ${isAnswered && optIdx === q.answer ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>' : ''}
+                      ${isAnswered && userPick === optIdx && optIdx !== q.answer ? '<i data-lucide="x" class="w-3.5 h-3.5 text-rose-600"></i>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${isAnswered ? `
+                <div class="p-3 rounded-xl ${userPick === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-emerald-900 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-rose-900 dark:text-rose-300'} text-xs space-y-1">
+                  <p class="font-bold flex items-center gap-1">
+                    <i data-lucide="${userPick === q.answer ? 'check-circle-2' : 'alert-circle'}" class="w-3.5 h-3.5"></i>
+                    <span>${userPick === q.answer ? 'Chính xác!' : 'Chưa chính xác.'}</span>
+                  </p>
+                  <p class="text-[11px] leading-relaxed opacity-95">${escapeHtml(q.explain || '')}</p>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+
+  if (typeof refreshIcons === 'function') refreshIcons(container);
 }
 
 function checkHsk30LessonQuiz(qIdx, optIdx) {
@@ -7007,6 +7310,7 @@ function checkHsk30LessonQuiz(qIdx, optIdx) {
     markHsk30LessonCompleted(currentViewingHsk30Lesson.hskLevel, currentViewingHsk30Lesson.lessonNumber);
   }
 
+  updateStudyProgressBar();
   renderHsk30LessonDetailContent();
 }
 
@@ -7014,6 +7318,9 @@ function handleToggleHsk30Vocab(hanzi, pinyin, meaning, level) {
   if (typeof toggleSaveWord === 'function') {
     toggleSaveWord(hanzi, pinyin, meaning, level);
     renderHsk30LessonDetailContent();
+    if (currentInspectedWord && currentInspectedWord.hanzi === hanzi) {
+      renderHsk30StudyInspector(currentInspectedWord);
+    }
   }
 }
 
@@ -7054,6 +7361,8 @@ function playHsk30AllDialogues() {
 function getCurrentlyViewingHsk30Lesson() {
   return currentViewingHsk30Lesson;
 }
+
+
 
 
 function filterPathwayLevel(level) {
@@ -7557,6 +7866,13 @@ function renderHsk30DedicatedCards(container) {
 }
 
 if (typeof window !== 'undefined') {
+  window.toggleStudyPinyin = toggleStudyPinyin;
+  window.toggleStudyMeaning = toggleStudyMeaning;
+  window.inspectHsk30Word = inspectHsk30Word;
+  window.closeHsk30MobileInspector = closeHsk30MobileInspector;
+  window.playCurrentWriterAnimation = playCurrentWriterAnimation;
+  window.startCurrentWriterQuiz = startCurrentWriterQuiz;
+  window.initStudyHanziWriter = initStudyHanziWriter;
   window.renderHsk30DedicatedTab = renderHsk30DedicatedTab;
   window.filterHsk30DedicatedLevel = filterHsk30DedicatedLevel;
   window.openHsk30LessonModal = openHsk30LessonModal;

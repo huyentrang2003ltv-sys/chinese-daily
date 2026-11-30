@@ -7232,105 +7232,154 @@
     </div>
   </div>
 
-  <!-- HSK 3.0 Standard Course Lesson Detail Modal -->
-  <div id="hsk30LessonDetailModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target === this) closeHsk30LessonModal()">
-    <div class="bg-white dark:bg-[#161B22] rounded-3xl border border-amber-200 dark:border-stone-800 shadow-2xl max-w-4xl w-full max-h-[92vh] h-[88vh] flex flex-col overflow-hidden animate-scale-up">
-      <!-- Header -->
-      <div class="shrink-0 p-4 sm:p-5 border-b border-amber-100 dark:border-stone-800 bg-gradient-to-r from-amber-50/70 via-stone-50/60 to-amber-50/70 dark:from-[#1c222d] dark:via-[#161B22] dark:to-[#1c222d] flex items-start justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="hsk30ModalLevelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#8B1E1E] text-white shadow-2xs">
-              HSK 1 · Bài 1
-            </span>
-            <span id="hsk30ModalThemeBadge" class="px-2.5 py-0.5 rounded-full text-2xs font-bold bg-amber-100 text-amber-900 dark:bg-stone-800 dark:text-amber-300">
-              Chủ đề
-            </span>
-          </div>
-          <div class="flex items-center gap-2 pt-1">
-            <h3 id="hsk30ModalTitleZh" class="font-hanzi font-black text-2xl sm:text-3xl text-stone-900 dark:text-stone-100">AI小语，你好！</h3>
-            <button id="hsk30ModalTtsBtn" class="p-2 rounded-xl bg-amber-100/70 hover:bg-amber-200 dark:bg-stone-800 text-amber-900 dark:text-amber-300 transition-colors cursor-pointer" title="Nghe phát âm tiêu đề">
-              <i data-lucide="volume-2" class="w-5 h-5"></i>
+  <!-- HSK 3.0 Standard Course Full-Screen Split-View Study Studio -->
+  <div id="hsk30LessonDetailModal" class="fixed inset-0 z-[120] bg-[#FFFDF9] dark:bg-[#0D1117] flex flex-col overflow-hidden hidden animate-fade-in" role="dialog" aria-modal="true" aria-label="Phòng học HSK 3.0">
+    
+    <!-- Top Studio Header (Sticky & Sleek) -->
+    <header class="shrink-0 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-amber-200/90 dark:border-stone-800 bg-[#FFFDF9]/95 dark:bg-[#161B22]/95 backdrop-blur-md flex items-center justify-between gap-2 sm:gap-3 shadow-2xs z-20">
+      <!-- Left: Back button + Lesson Badges & Title -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button onclick="closeHsk30LessonModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-rose-50 hover:text-[#8B1E1E] dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 text-xs font-bold transition-all shadow-2xs cursor-pointer shrink-0" title="Đóng phòng học, trở về Lộ trình">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-[#8B1E1E] dark:text-amber-400"></i>
+          <span class="hidden sm:inline">Trở về</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap min-w-0">
+          <span id="hsk30ModalLevelBadge" class="px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black bg-[#8B1E1E] text-white shadow-2xs shrink-0 whitespace-nowrap">
+            HSK 1 · Bài 1
+          </span>
+          <span id="hsk30ModalThemeBadge" class="px-2 py-0.5 rounded-full text-[10px] sm:text-2xs font-bold bg-amber-100 text-amber-900 dark:bg-stone-800 dark:text-amber-300 shrink-0 hidden sm:inline whitespace-nowrap">
+            Lời chào
+          </span>
+          <div class="flex items-center gap-1 min-w-0">
+            <h2 id="hsk30ModalTitleZh" class="font-hanzi font-black text-base sm:text-lg lg:text-xl text-stone-900 dark:text-stone-100 truncate">
+              你好！
+            </h2>
+            <button id="hsk30ModalTtsBtn" class="p-1 sm:p-1.5 rounded-lg hover:bg-amber-100 dark:hover:bg-stone-800 text-amber-800 dark:text-amber-300 transition-colors cursor-pointer shrink-0" title="Nghe phát âm tiêu đề">
+              <i data-lucide="volume-2" class="w-3.5 sm:w-4 h-3.5 sm:h-4"></i>
             </button>
           </div>
-          <p id="hsk30ModalTitlePinyin" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 italic">AI Xiǎoyǔ, nǐ hǎo!</p>
-          <p id="hsk30ModalTitleVi" class="text-sm font-semibold text-stone-700 dark:text-stone-300">AI Xiaoyu, chào bạn!</p>
+          <span id="hsk30ModalTitlePinyin" class="text-xs text-stone-500 dark:text-stone-400 italic hidden md:inline truncate">
+            Nǐ hǎo!
+          </span>
+          <span id="hsk30ModalTitleVi" class="text-xs text-stone-600 dark:text-stone-300 font-medium hidden xl:inline truncate">
+            "Xin chào"
+          </span>
         </div>
-        <button onclick="closeHsk30LessonModal()" class="w-9 h-9 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-500 flex items-center justify-center transition-colors cursor-pointer shrink-0" title="Đóng">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
       </div>
 
-      <!-- Quick Action Bar -->
-      <div class="shrink-0 px-5 py-2.5 bg-amber-50/40 dark:bg-stone-900/60 border-b border-amber-100 dark:border-stone-800 flex items-center justify-between flex-wrap gap-2 text-xs">
-        <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="playHsk30AllDialogues()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 border border-amber-200 dark:border-stone-700 font-medium flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer">
-            <i data-lucide="headphones" class="w-3.5 h-3.5 text-amber-600"></i>
-            <span>Nghe Toàn Bài</span>
-          </button>
-          <button onclick="saveAllHsk30LessonVocab()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 border border-amber-200 dark:border-stone-700 font-medium flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer">
-            <i data-lucide="bookmark-plus" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span>Lưu Từ Vựng Vào Sổ</span>
-          </button>
+      <!-- Center: Lesson Progress Bar (Desktop / Tablet) -->
+      <div class="hidden md:flex items-center gap-2.5 bg-amber-50/60 dark:bg-stone-800/60 px-3.5 py-1.5 rounded-xl border border-amber-200/60 dark:border-stone-700 shadow-2xs shrink-0">
+        <span class="text-xs font-semibold text-stone-600 dark:text-stone-400">Tiến độ bài học:</span>
+        <div class="w-24 sm:w-28 h-2 rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
+          <div id="hsk30StudyProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300" style="width: 25%;"></div>
         </div>
-        <button onclick="switchHsk30LessonTab('practice')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-200"></i>
-          <span>Làm Bài Tập (+20 EXP)</span>
-        </button>
+        <span id="hsk30StudyProgressPercent" class="text-xs font-black text-[#8B1E1E] dark:text-amber-300 min-w-[32px]">25%</span>
       </div>
 
-      <!-- Tab Navigation -->
-      <div class="shrink-0 min-h-[50px] h-[50px] border-b border-stone-200 dark:border-stone-800 bg-[#FAF7F2] dark:bg-stone-900 flex items-center overflow-x-auto no-scrollbar px-3 z-10">
-        <button id="hsk30TabBtn-dialogues" onclick="switchHsk30LessonTab('dialogues')" class="h-full px-4 text-xs font-bold border-b-2 border-[#8B1E1E] dark:border-amber-400 text-[#8B1E1E] dark:text-amber-400 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer">
-          <i data-lucide="message-square" class="w-4 h-4"></i>
-          <span>③ Hội Thoại</span>
+      <!-- Right: Learning Toggles + Prev/Next Buttons + Close -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Smart Reading Toggles -->
+        <div class="inline-flex items-center p-0.5 rounded-xl bg-stone-100 dark:bg-stone-800 border border-amber-200/80 dark:border-stone-700">
+          <button id="btnToggleStudyPinyin" onclick="toggleStudyPinyin()" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer bg-white dark:bg-stone-700 text-[#8B1E1E] dark:text-amber-300 shadow-2xs" title="Bật/Tắt phiên âm Pinyin để tự luyện mặt chữ Hán">
+            <i data-lucide="spell-check" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span id="toggleStudyPinyinLabel" class="hidden sm:inline">Pinyin</span>
+          </button>
+          <button id="btnToggleStudyMeaning" onclick="toggleStudyMeaning()" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer bg-white dark:bg-stone-700 text-emerald-800 dark:text-emerald-300 shadow-2xs" title="Bật/Tắt bản dịch tiếng Việt để tự phản xạ nghĩa">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span id="toggleStudyMeaningLabel" class="hidden sm:inline">Dịch</span>
+          </button>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="flex items-center gap-1">
+          <button id="hsk30PrevLessonBtn" onclick="navigateHsk30Lesson('prev')" class="p-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 transition-all shadow-2xs cursor-pointer" title="Bài trước">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <span id="hsk30LessonProgressText" class="text-xs font-bold text-stone-600 dark:text-stone-400 px-1 hidden sm:inline">
+            1/68
+          </span>
+          <button id="hsk30NextLessonBtn" onclick="navigateHsk30Lesson('next')" class="p-1.5 rounded-xl bg-white dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 transition-all shadow-2xs cursor-pointer" title="Bài tiếp theo">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <button onclick="closeHsk30LessonModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-rose-100 dark:bg-stone-800 dark:hover:bg-rose-950/40 text-stone-500 hover:text-[#8B1E1E] flex items-center justify-center transition-colors cursor-pointer shrink-0 ml-1" title="Đóng phòng học">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-        <button id="hsk30TabBtn-vocabulary" onclick="switchHsk30LessonTab('vocabulary')" class="h-full px-4 text-xs font-bold border-b-2 border-transparent text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
+      </div>
+    </header>
+
+    <!-- Sub Navigation Sticky Jump Bar (Keep test-required IDs + Smooth In-Page Scrolling) -->
+    <nav class="shrink-0 min-h-[46px] h-[46px] border-b border-amber-200/80 dark:border-stone-800 bg-[#FAF7F2] dark:bg-stone-900/90 flex items-center justify-between overflow-x-auto no-scrollbar px-4 sm:px-6 z-10 gap-2">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="hsk30TabBtn-vocabulary" onclick="switchHsk30LessonTab('vocabulary')" class="h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-800 shadow-2xs">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
           <span>① Từ Vựng</span>
         </button>
-        <button id="hsk30TabBtn-grammar" onclick="switchHsk30LessonTab('grammar')" class="h-full px-4 text-xs font-bold border-b-2 border-transparent text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer">
-          <i data-lucide="compass" class="w-4 h-4"></i>
+        <button id="hsk30TabBtn-grammar" onclick="switchHsk30LessonTab('grammar')" class="h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white hover:bg-purple-50 text-stone-600 hover:text-purple-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-purple-950 border border-stone-200 dark:border-stone-700">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
           <span>② Ngữ Pháp</span>
         </button>
-        <button id="hsk30TabBtn-culture" onclick="switchHsk30LessonTab('culture')" class="h-full px-4 text-xs font-bold border-b-2 border-transparent text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer">
-          <i data-lucide="lightbulb" class="w-4 h-4"></i>
+        <button id="hsk30TabBtn-dialogues" onclick="switchHsk30LessonTab('dialogues')" class="h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white hover:bg-amber-50 text-stone-600 hover:text-amber-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-amber-950 border border-stone-200 dark:border-stone-700">
+          <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+          <span>③ Bài Khóa</span>
+        </button>
+        <button id="hsk30TabBtn-culture" onclick="switchHsk30LessonTab('culture')" class="h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white hover:bg-amber-50 text-stone-600 hover:text-amber-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-amber-950 border border-stone-200 dark:border-stone-700">
+          <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
           <span>④ Mẹo HSK</span>
         </button>
-        <button id="hsk30TabBtn-practice" onclick="switchHsk30LessonTab('practice')" class="h-full px-4 text-xs font-bold border-b-2 border-transparent text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 whitespace-nowrap flex items-center gap-2 shrink-0 cursor-pointer">
-          <i data-lucide="pencil" class="w-4 h-4"></i>
+        <button id="hsk30TabBtn-practice" onclick="switchHsk30LessonTab('practice')" class="h-8 px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white hover:bg-rose-50 text-stone-600 hover:text-rose-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-rose-950 border border-stone-200 dark:border-stone-700">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
           <span>⑤ Vượt Ải</span>
         </button>
       </div>
 
-      <!-- Tab Content Area (Scrollable) -->
-      <div id="hsk30LessonModalBody" class="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 custom-scrollbar space-y-6">
-        <!-- Injected via JavaScript -->
+      <!-- Quick Audio & Mode tools -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="playHsk30AllDialogues()" class="h-8 px-3 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 border border-amber-300/70 dark:border-stone-700 flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer" title="Phát âm thanh toàn bộ bài khóa">
+          <i data-lucide="headphones" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span class="hidden sm:inline">Nghe bài khóa</span>
+        </button>
+        <button onclick="saveAllHsk30LessonVocab()" class="h-8 px-3 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-emerald-900 dark:text-emerald-300 border border-emerald-300/70 dark:border-stone-700 flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer" title="Lưu toàn bộ từ vựng vào Sổ tay">
+          <i data-lucide="bookmark-plus" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span class="hidden sm:inline">Lưu từ vào sổ</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace: Split-View (Cột Trái Luồng 1 Trang + Cột Phải Bảng Tra Cứu & Bút Thuận) -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden relative">
+      <!-- CỘT TRÁI: Luồng bài học cuộn 1 trang liền mạch (Scrollable) -->
+      <div id="hsk30LessonModalBody" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 sm:p-7 lg:p-8 space-y-10">
+        <!-- Rendered dynamically by pathway.js -->
       </div>
 
-      <!-- Footer Navigation Bar -->
-      <div class="shrink-0 p-3.5 sm:p-4 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/80 flex items-center justify-between gap-3">
-        <button id="hsk30PrevLessonBtn" onclick="navigateHsk30Lesson('prev')" class="px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 shadow-2xs flex items-center gap-1.5 cursor-pointer transition-all">
-          <i data-lucide="chevron-left" class="w-4 h-4"></i>
-          <span>Bài trước</span>
+      <!-- CỘT PHẢI: Bảng Tra Cứu Tương Tác, Bút Thuận & Trợ Lý AI (Sticky Sidebar on Desktop) -->
+      <aside id="hsk30StudyInspector" class="hidden lg:flex lg:w-[380px] xl:w-[420px] shrink-0 border-l border-amber-200/90 dark:border-stone-800 bg-[#FFFDF9]/90 dark:bg-[#161B22]/90 backdrop-blur-sm p-5 flex-col overflow-y-auto custom-scrollbar space-y-5">
+        <!-- Injected dynamically by pathway.js -->
+      </aside>
+    </div>
+
+    <!-- Mobile Drawer for Character Inspection (Bottom Sheet on Mobile) -->
+    <div id="hsk30MobileInspectorDrawer" class="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-white dark:bg-[#161B22] rounded-t-3xl border-t border-amber-200 dark:border-stone-800 shadow-2xl p-5 transform translate-y-full transition-transform duration-300 max-h-[80vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-200 dark:border-stone-800 mb-3">
+        <span class="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+          <span>Chi Tiết Chữ Hán & Bút Thuận</span>
+        </span>
+        <button onclick="closeHsk30MobileInspector()" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 text-stone-500 flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-        <div id="hsk30LessonProgressText" class="text-xs font-semibold text-stone-500 dark:text-stone-400">
-          Bài 1 / 48
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="hsk30NextLessonBtn" onclick="navigateHsk30Lesson('next')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-100/70 hover:bg-amber-200/80 dark:bg-amber-950/60 dark:hover:bg-amber-900 text-[#8B1E1E] dark:text-amber-300 border border-amber-200 dark:border-stone-700 shadow-2xs flex items-center gap-1.5 cursor-pointer transition-all">
-            <span>Bài tiếp theo</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
-          <button onclick="closeHsk30LessonModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-stone-200 hover:bg-stone-300 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 cursor-pointer transition-all">
-            Đóng
-          </button>
-        </div>
+      </div>
+      <div id="hsk30MobileInspectorContent" class="space-y-4">
+        <!-- Cloned or injected dynamically -->
       </div>
     </div>
   </div>
 
 
-  <!-- VIEW 2: MODAL / FULL INTERACTIVE STUDY STUDIO (CHẾ ĐỘ HỌC TẬP CHI TIẾT 15 MỤC) -->
+    <!-- VIEW 2: MODAL / FULL INTERACTIVE STUDY STUDIO (CHẾ ĐỘ HỌC TẬP CHI TIẾT 15 MỤC) -->
       <div id="convStudioModal" class="hidden fixed inset-0 z-[100] overflow-y-auto bg-stone-950/80 backdrop-blur-md flex items-start sm:items-center justify-center p-2 sm:p-4 md:p-6" onclick="if(event.target === this) closeConvStudio()">
         <!-- Floating Super-Visible Close Button (Always fixed at top-right of screen) -->
         <button 
